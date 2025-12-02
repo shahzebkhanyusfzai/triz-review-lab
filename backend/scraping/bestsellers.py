@@ -181,7 +181,7 @@ def _load_cookies_into_driver(driver: webdriver.Chrome, url: str) -> None:
 
 def _scroll_page(
     driver: webdriver.Chrome,
-    pause: float = 5.0,
+    pause: float = 8.0,
     min_items: int = 50,
     max_iterations: int = 10,
 ) -> None:
@@ -267,7 +267,7 @@ def collect_bestseller_product_links(
 
     try:
         # Load login cookies once before we start scraping pages
-        _load_cookies_into_driver(driver, current_page_url)
+        # _load_cookies_into_driver(driver, current_page_url)
 
         while current_page_url and len(product_urls) < max_listings:
             driver.get(current_page_url)
@@ -342,7 +342,7 @@ def collect_bestseller_product_links(
             except NoSuchElementException:
                 current_page_url = None  # no more pages
 
-            time.sleep(1.5)
+            time.sleep(6)
 
     finally:
         driver.quit()

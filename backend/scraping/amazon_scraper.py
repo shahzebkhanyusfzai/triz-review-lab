@@ -6,6 +6,8 @@ import random
 import time
 from datetime import datetime
 from typing import Callable, Optional, List
+from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.common.action_chains import ActionChains
 
 from selenium.common.exceptions import NoSuchElementException, TimeoutException
 from selenium.webdriver.common.by import By
@@ -23,7 +25,7 @@ from .bestsellers import (
 ProgressCB = Optional[Callable[[str, int, int, str], None]]
 
 
-BLOCK_SLEEP_SECONDS = 600  # 5 minutes; set to 1200 for 20 minutes if you like
+BLOCK_SLEEP_SECONDS = 1200  # 5 minutes; set to 1200 for 20 minutes if you like
 
 
 def _human_scroll(driver, min_steps: int = 3, max_steps: int = 6) -> None:
@@ -37,7 +39,7 @@ def _human_scroll(driver, min_steps: int = 3, max_steps: int = 6) -> None:
             offset = random.randint(250, 700)
             driver.execute_script("window.scrollBy(0, arguments[0]);", offset)
             # was 0.7–1.6
-            time.sleep(random.uniform(1.5, 3.0))
+            time.sleep(random.uniform(4, 7.0))
         # small scroll up so we're not always at absolute bottom
         driver.execute_script("window.scrollBy(0, -200);")
     except Exception as e:
@@ -74,6 +76,140 @@ def _extract_asin_from_url(url: str) -> str:
     if m:
         return m.group(1)
     return ""
+
+def _open_star_dropdown(driver, timeout: int = 10) -> bool:
+    """
+    Click the 'All stars' rating dropdown so that the popover with options appears.
+
+    Returns True if the menu looks open (star options present), False otherwise.
+    """
+    try:
+        # Button HTML looks like:
+        # <span class="a-button-text a-declarative" data-action="a-dropdown-button" ...>
+        #   <span class="a-dropdown-prompt">All stars</span>
+        # </span>
+        dropdown_btn = WebDriverWait(driver, timeout).until(
+            EC.element_to_be_clickable(
+                (
+                    By.XPATH,
+                    '//span[@data-action="a-dropdown-button" and '
+                    './/span[contains(@class,"a-dropdown-prompt") '
+                    'and contains(normalize-space(),"star")]]',
+                )
+            )
+        )
+
+        try:
+            dropdown_btn.click()
+        except Exception:
+            # Fallback to JS click in case normal click is intercepted
+            driver.execute_script("arguments[0].click();", dropdown_btn)
+
+        # Wait until the star filter popover shows up.
+        WebDriverWait(driver, timeout).until(
+            EC.presence_of_element_located(
+                (
+                    By.XPATH,
+                    '//li[contains(@class,"star-filter-option")]'
+                    '//a[contains(@class,"a-dropdown-link")]',
+                )
+            )
+        )
+        return True
+
+    except TimeoutException:
+        print("[WARN] Could not find/open the star filter dropdown.")
+        return False
+    except Exception as e:
+        print(f"[WARN] Error opening star dropdown: {e}")
+        return False
+
+
+def _apply_star_filter_click_menu(
+    driver,
+    star_label: str,
+    timeout: int = 10,
+) -> bool:
+    """
+    Strategy 1: open the dropdown and click the desired option with Selenium.
+
+    star_label examples:
+      '5 star only', '4 star only', '3 star only',
+      '2 star only', '1 star only', 'Positive reviews', 'Critical reviews'
+    """
+    try:
+        # Keep one review so we can detect reload via staleness
+        try:
+            first_review = driver.find_element(
+                By.XPATH,
+                '(//li[@data-hook="review"] | //div[@data-hook="review"])[1]',
+            )
+        except NoSuchElementException:
+            first_review = None
+
+        if not _open_star_dropdown(driver, timeout=timeout):
+            return False
+
+        # Now pick from the popover you pasted:
+        # <li class="... star-filter-option">
+        #   <a class="a-dropdown-link">5 star only</a>
+        # </li>
+        menu_item = WebDriverWait(driver, timeout).until(
+            EC.element_to_be_clickable(
+                (
+                    By.XPATH,
+                    '//li[contains(@class,"star-filter-option")]'
+                    f'//a[contains(@class,"a-dropdown-link") '
+                    f'and normalize-space()="{star_label}"]',
+                )
+            )
+        )
+
+        try:
+            menu_item.click()
+        except Exception:
+            driver.execute_script("arguments[0].click();", menu_item)
+
+        # If Amazon reloads the whole review list, wait for old one to go stale.
+        if first_review is not None:
+            try:
+                WebDriverWait(driver, timeout).until(EC.staleness_of(first_review))
+            except TimeoutException:
+                # Some variants use XHR only; no staleness event then.
+                pass
+
+        # Ensure reviews are still present after filter
+        WebDriverWait(driver, timeout).until(
+            EC.presence_of_element_located(
+                (
+                    By.XPATH,
+                    '//li[@data-hook="review"] | //div[@data-hook="review"]',
+                )
+            )
+        )
+        return True
+
+    except TimeoutException:
+        print(
+            f"[WARN] Could not find star filter option '{star_label}' "
+            f"via Selenium click."
+        )
+        return False
+    except Exception as e:
+        print(f"[WARN] Error when clicking star option '{star_label}': {e}")
+        return False
+
+
+STAR_VALUE_MAP = {
+    "All stars": "all_stars",
+    "5 star only": "five_star",
+    "4 star only": "four_star",
+    "3 star only": "three_star",
+    "2 star only": "two_star",
+    "1 star only": "one_star",
+    "Positive reviews": "positive",
+    "Critical reviews": "critical",
+}
 
 
 def _scrape_product_and_reviews(
@@ -199,24 +335,45 @@ def _scrape_product_and_reviews(
 
     # ----- Reviews pages (paginated via pageNumber) -----
     # ----- Reviews pages (clicking "Next page" each time) -----
+    # ----- Reviews pages (paginated + star filters) -----
     review_base_url = f"https://www.amazon.com/product-reviews/{asin}/"
 
-    # Load first reviews page once
-    try:
-        driver.get(review_base_url)
-    except Exception as e:
-        print(f"[WARN] Could not load review page {review_base_url}: {e}")
-        return reviews_done
+    # We’ll iterate rating filters via the dropdown:
+    # All stars
+    # 5 star only
+    # 4 star only
+    # 3 star only
+    # 2 star only
+    # 1 star only
+    #
+    # From "All stars", Down 1 => 5 star only, Down 2 => 4 star only, Down 3 => 3 star only.
+    star_filters = [
+        (1, "5 star only"),
+        (2, "4 star only"),
+        (3, "3 star only"),
+        (4, "2 star only"),
+        (5, "1 star only"),
+    ]
 
-    while reviews_done < max_reviews:
-        # Wait for review nodes on the current page
+    for down_presses, star_label in star_filters:
+        if reviews_done >= max_reviews:
+            break
+
+        # Always restart from the first reviews page for each rating bucket
+        try:
+            driver.get(review_base_url)
+        except Exception as e:
+            print(f"[WARN] Could not load review page {review_base_url}: {e}")
+            break
+
         if _is_signin_page(driver):
             print(
-                "[INFO] Redirected to sign-in during review pagination; "
+                "[INFO] Redirected to sign-in during reviews; "
                 "stopping for this product."
             )
             break
-        
+
+        # Make sure the base reviews page has loaded
         try:
             WebDriverWait(driver, 10).until(
                 EC.presence_of_element_located(
@@ -228,220 +385,297 @@ def _scrape_product_and_reviews(
             )
         except TimeoutException:
             print(
-                f"[INFO] No review nodes found on {driver.current_url}; "
-                f"stopping for this product."
+                f"[INFO] No review nodes found on initial reviews page "
+                f"for ASIN {asin}; stopping for this product."
             )
             break
 
-        # Try li[@data-hook="review"] first, then fallback to div[@data-hook="review"]
-        review_items = driver.find_elements(
-            By.XPATH, '//li[@data-hook="review"]'
-        )
-        if not review_items:
-            review_items = driver.find_elements(
-                By.XPATH, '//div[@data-hook="review"]'
-            )
+        # ---------- CHOOSE ONE STRATEGY HERE ----------
 
-        if not review_items:
-            print(f"[INFO] No reviews found on current page for ASIN {asin}.")
-            break
+        # 1) Recommended: direct Selenium click on the popover menu:
+        filter_ok = _apply_star_filter_click_menu(driver, star_label)
 
-        _human_scroll(driver)
+        # 2) OR: JS based on data-value (uncomment to try):
+        # filter_ok = _apply_star_filter_js(driver, star_label)
 
+        # 3) OR: keyboard navigation (Down + Enter) from 'All stars':
+        # filter_ok = _apply_star_filter_keyboard(driver, down_presses)
 
-        print(
-            f"[DEBUG] On reviews page, found {len(review_items)} "
-            f"reviews at {driver.current_url}"
-        )
+        # ----------------------------------------------
 
-        # -------- scrape each review on this page --------
-        for item in review_items:
-            if reviews_done >= max_reviews:
+        if not filter_ok:
+            # If the dropdown itself is missing/broken, fall back to unfiltered once.
+            if down_presses == 1:
+                print(
+                    "[WARN] Could not apply '5 star only' filter; "
+                    "scraping unfiltered reviews for this product."
+                )
+            else:
+                print(
+                    f"[WARN] Could not apply star filter '{star_label}'; "
+                    "skipping remaining rating filters for this product."
+                )
                 break
 
-            # reviewer_name
-            try:
-                reviewer_name = item.find_element(
-                    By.XPATH, './/span[@class="a-profile-name"]'
-                ).text.strip()
-            except NoSuchElementException:
-                reviewer_name = "N/A"
+        print(
+            f"[DEBUG] Scraping reviews for ASIN {asin} with filter '{star_label}' "
+            f"(down presses = {down_presses})"
+        )
 
-            # rating text (e.g. "5.0 out of 5 stars")
-            rating_value = "N/A"  # default so we never hit "unbound local"
-            try:
-                # Most common pattern:
-                # <i data-hook="review-star-rating"><span class="a-icon-alt">5.0 out of 5 stars</span></i>
-                rating_el = item.find_element(
-                    By.XPATH,
-                    './/i[@data-hook="review-star-rating"]//span[@class="a-icon-alt"]',
+        # (keep your existing pagination + scraping loop below this)
+
+        if not filter_ok:
+            # If the dropdown itself is missing/broken, fall back to unfiltered once.
+            if down_presses == 1:
+                print(
+                    "[WARN] Could not apply '5 star only' filter; "
+                    "scraping unfiltered reviews for this product."
                 )
-                rating_text = rating_el.text.strip()
-                if rating_text:
-                    rating_value = rating_text.split(" ")[0]
-            except NoSuchElementException:
-                # Fallbacks for weird variants
-                rating_xpaths = [
-                    './/*[@data-hook="review-star-rating"]//span[contains(@class,"a-icon-alt")]',
-                    './/span[@data-hook="review-star-rating"]//span',
-                    './/span[@class="a-icon-alt"]',
-                    './/i[contains(@class,"a-icon-star")]//span[contains(@class,"a-icon-alt")]',
+            else:
+                print(
+                    f"[WARN] Could not apply star filter '{star_label}'; "
+                    "skipping remaining rating filters for this product."
+                )
+                break
+
+        print(
+            f"[DEBUG] Scraping reviews for ASIN {asin} with filter '{star_label}' "
+            f"(down presses = {down_presses})"
+        )
+
+        # Standard pagination loop – same logic as before, just scoped per rating
+        while reviews_done < max_reviews:
+            if _is_signin_page(driver):
+                print(
+                    "[INFO] Redirected to sign-in during review pagination; "
+                    "stopping for this product."
+                )
+                break
+
+            try:
+                WebDriverWait(driver, 10).until(
+                    EC.presence_of_element_located(
+                        (
+                            By.XPATH,
+                            '//li[@data-hook="review"] | //div[@data-hook="review"]',
+                        )
+                    )
+                )
+            except TimeoutException:
+                print(
+                    f"[INFO] No review nodes found on {driver.current_url}; "
+                    f"stopping for current rating filter."
+                )
+                break
+
+            # Try li[@data-hook="review"] first, then fallback to div[@data-hook="review"]
+            review_items = driver.find_elements(
+                By.XPATH, '//li[@data-hook="review"]'
+            )
+            if not review_items:
+                review_items = driver.find_elements(
+                    By.XPATH, '//div[@data-hook="review"]'
+                )
+
+            if not review_items:
+                print(f"[INFO] No reviews found on current page for ASIN {asin}.")
+                break
+
+            _human_scroll(driver)
+
+            print(
+                f"[DEBUG] On reviews page, found {len(review_items)} "
+                f"reviews at {driver.current_url}"
+            )
+
+            # -------- scrape each review on this page (UNCHANGED) --------
+            for item in review_items:
+                if reviews_done >= max_reviews:
+                    break
+
+                # reviewer_name
+                try:
+                    reviewer_name = item.find_element(
+                        By.XPATH, './/span[@class="a-profile-name"]'
+                    ).text.strip()
+                except NoSuchElementException:
+                    reviewer_name = "N/A"
+
+                # rating text (e.g. "5.0 out of 5 stars")
+                rating_value = "N/A"  # default so we never hit "unbound local"
+                try:
+                    rating_el = item.find_element(
+                        By.XPATH,
+                        './/i[@data-hook="review-star-rating"]//span[@class="a-icon-alt"]',
+                    )
+                    rating_text = rating_el.text.strip()
+                    if rating_text:
+                        rating_value = rating_text.split(" ")[0]
+                except NoSuchElementException:
+                    rating_xpaths = [
+                        './/*[@data-hook="review-star-rating"]//span[contains(@class,"a-icon-alt")]',
+                        './/span[@data-hook="review-star-rating"]//span',
+                        './/span[@class="a-icon-alt"]',
+                        './/i[contains(@class,"a-icon-star")]//span[contains(@class,"a-icon-alt")]',
+                    ]
+                    for rx in rating_xpaths:
+                        try:
+                            txt = item.find_element(By.XPATH, rx).text.strip()
+                            if txt:
+                                rating_value = txt.split(" ")[0]
+                                break
+                        except NoSuchElementException:
+                            continue
+
+                review_title = "N/A"
+                title_xpaths = [
+                    ".//a[@data-hook='review-title']//span",
+                    ".//span[@data-hook='review-title']",
+                    ".//h5//a[@data-hook='review-title']//span",
                 ]
-                for rx in rating_xpaths:
+                for tx in title_xpaths:
                     try:
-                        txt = item.find_element(By.XPATH, rx).text.strip()
+                        txt = item.find_element(By.XPATH, tx).text.strip()
                         if txt:
-                            rating_value = txt.split(" ")[0]
+                            review_title = txt
                             break
                     except NoSuchElementException:
                         continue
 
-            review_title = "N/A"
-            
-            title_xpaths = [
-                ".//a[@data-hook='review-title']//span",      # most common now
-                ".//span[@data-hook='review-title']",         # sometimes direct span
-                ".//h5//a[@data-hook='review-title']//span",  # older pattern
-            ]
-            for tx in title_xpaths:
+                # review_date
                 try:
-                    txt = item.find_element(By.XPATH, tx).text.strip()
-                    if txt:
-                        review_title = txt
-                        break
-                except NoSuchElementException:
-                    continue
-            # review_date
-            try:
-                review_date = item.find_element(
-                    By.XPATH, './/span[@data-hook="review-date"]'
-                ).text.strip()
-            except NoSuchElementException:
-                review_date = "N/A"
-
-            # review_variant
-            try:
-                review_variant = item.find_element(
-                    By.XPATH, './/a[@data-hook="format-strip"]'
-                ).text.strip()
-            except NoSuchElementException:
-                try:
-                    review_variant = item.find_element(
-                        By.XPATH, './/*[@data-hook="format-strip-linkless"]'
+                    review_date = item.find_element(
+                        By.XPATH, './/span[@data-hook="review-date"]'
                     ).text.strip()
                 except NoSuchElementException:
-                    review_variant = "N/A"
+                    review_date = "N/A"
 
-            # review_body
-            review_body = "N/A"
+                # review_variant
+                try:
+                    review_variant = item.find_element(
+                        By.XPATH, './/a[@data-hook="format-strip"]'
+                    ).text.strip()
+                except NoSuchElementException:
+                    try:
+                        review_variant = item.find_element(
+                            By.XPATH, './/*[@data-hook="format-strip-linkless"]'
+                        ).text.strip()
+                    except NoSuchElementException:
+                        review_variant = "N/A"
+
+                # review_body
+                review_body = "N/A"
+                try:
+                    body_spans = item.find_elements(
+                        By.XPATH, './/span[@data-hook="review-body"]//span'
+                    )
+                    parts: List[str] = []
+                    for b in body_spans:
+                        t = (b.text or "").strip()
+                        if t:
+                            parts.append(t)
+                    if parts:
+                        review_body = " ".join(parts)
+                    else:
+                        body_el = item.find_element(
+                            By.XPATH, './/span[@data-hook="review-body"]'
+                        )
+                        txt = (body_el.text or "").strip()
+                        if txt:
+                            review_body = txt
+                except NoSuchElementException:
+                    pass
+
+                row = {
+                    "category": category,
+                    "product_url": product_url,
+                    "asin": asin,
+                    "product_title": product_title,
+                    "product_description": product_description,
+                    "product_bullets": product_bullets,
+                    "reviewer_name": reviewer_name,
+                    "rating": rating_value,         # existing column
+                    "review_rating": rating_value,  # backward compatible
+                    "review_title": review_title,
+                    "review_date": review_date,
+                    "review_variant": review_variant,
+                    "review_body": review_body,
+                }
+                writer.writerow(row)
+                reviews_done += 1
+
+                if progress_callback:
+                    progress_callback(
+                        "scrape_reviews",
+                        reviews_done,
+                        max_reviews,
+                        (
+                            f"Scraped {reviews_done} / {max_reviews} reviews so far "
+                            f"(product {product_index}/{total_products})..."
+                        ),
+                    )
+
+            # Hit global cap?
+            if reviews_done >= max_reviews:
+                break
+
+            # -------- click "Next page" if it exists --------
             try:
-                body_spans = item.find_elements(
-                    By.XPATH, './/span[@data-hook="review-body"]//span'
+                pagination = driver.find_element(
+                    By.XPATH, '//ul[@class="a-pagination"]'
                 )
-                parts: List[str] = []
-                for b in body_spans:
-                    t = (b.text or "").strip()
-                    if t:
-                        parts.append(t)
-                if parts:
-                    review_body = " ".join(parts)
-                else:
-                    body_el = item.find_element(
-                        By.XPATH, './/span[@data-hook="review-body"]'
-                    )
-                    txt = (body_el.text or "").strip()
-                    if txt:
-                        review_body = txt
+                next_link = pagination.find_element(
+                    By.XPATH, './/a[contains(text(),"Next page")]'
+                )
             except NoSuchElementException:
-                pass
-
-            row = {
-                "category": category,
-                "product_url": product_url,
-                "asin": asin,
-                "product_title": product_title,
-                "product_description": product_description,
-                "product_bullets": product_bullets,
-                "reviewer_name": reviewer_name,
-                "rating": rating_value,         # new column
-                "review_rating": rating_value,  # backward compatible
-                "review_title": review_title,
-                "review_date": review_date,
-                "review_variant": review_variant,
-                "review_body": review_body,
-            }
-            writer.writerow(row)
-            reviews_done += 1
-
-            if progress_callback:
-                progress_callback(
-                    "scrape_reviews",
-                    reviews_done,
-                    max_reviews,
-                    (
-                        f"Scraped {reviews_done} / {max_reviews} reviews so far "
-                        f"(product {product_index}/{total_products})..."
-                    ),
+                print(
+                    "[DEBUG] No 'Next page' link found; "
+                    "reached last reviews page for this star filter."
                 )
+                break
 
-        # Hit cap for this job?
-        if reviews_done >= max_reviews:
-            break
+            # Remember one element so we can wait for staleness (page actually changed)
+            first_review_el = review_items[0]
 
-        # -------- click "Next page" if it exists --------
-        try:
-            pagination = driver.find_element(
-                By.XPATH, '//ul[@class="a-pagination"]'
-            )
-            next_link = pagination.find_element(
-                By.XPATH, './/a[contains(text(),"Next page")]'
-            )
-        except NoSuchElementException:
-            print("[DEBUG] No 'Next page' link found; reached last reviews page.")
-            break
+            try:
+                next_link.click()
+            except Exception as e:
+                print(f"[DEBUG] Failed to click 'Next page' link: {e}")
+                break
 
-        # Remember one element so we can wait for staleness (page actually changed)
-        first_review_el = review_items[0]
+            # Wait for old reviews to go stale = new page loaded
+            try:
+                WebDriverWait(driver, 10).until(EC.staleness_of(first_review_el))
+            except TimeoutException:
+                print(
+                    "[DEBUG] Next page did not load (staleness timeout); "
+                    "stopping pagination for this star filter."
+                )
+                break
 
-        try:
-            next_link.click()
-        except Exception as e:
-            print(f"[DEBUG] Failed to click 'Next page' link: {e}")
-            break
-
-        # Wait for old reviews to go stale = new page loaded
-        try:
-            WebDriverWait(driver, 10).until(EC.staleness_of(first_review_el))
-        except TimeoutException:
-            print(
-                "[DEBUG] Next page did not load (staleness timeout); "
-                "stopping pagination."
-            )
-            break
-
-        # Optional extra wait for new review nodes to appear
-        try:
-            WebDriverWait(driver, 10).until(
-                EC.presence_of_element_located(
-                    (
-                        By.XPATH,
-                        '//li[@data-hook="review"] | //div[@data-hook="review"]',
+            # Optional extra wait for new review nodes to appear
+            try:
+                WebDriverWait(driver, 10).until(
+                    EC.presence_of_element_located(
+                        (
+                            By.XPATH,
+                            '//li[@data-hook="review"] | //div[@data-hook="review"]',
+                        )
                     )
                 )
-            )
-        except TimeoutException:
-            print(
-                "[DEBUG] After clicking 'Next page', no reviews appeared; "
-                "stopping pagination."
-            )
-            break
+            except TimeoutException:
+                print(
+                    "[DEBUG] After clicking 'Next page', no reviews appeared; "
+                    "stopping pagination for this star filter."
+                )
+                break
 
-        # Random sleep between pages so we look less like a bot
-        sleep_for = random.uniform(4.5, 8)
-        print(
-            f"[DEBUG] Sleeping {sleep_for:.1f}s before processing next reviews page..."
-        )
-        time.sleep(sleep_for)
+            # Random sleep between pages so we look less like a bot
+            sleep_for = random.uniform(6, 9)
+            print(
+                f"[DEBUG] Sleeping {sleep_for:.1f}s before processing next reviews page..."
+            )
+            time.sleep(sleep_for)
 
     return reviews_done
 

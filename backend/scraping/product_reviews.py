@@ -84,7 +84,7 @@ HEADERS = {
 
 # Fetch / retry config
 MAX_FETCH_ATTEMPTS = 4
-RETRY_SLEEP_BASE = 2.0  # seconds
+RETRY_SLEEP_BASE = 4.5  # seconds
 
 # Track which (label, status) HTML we already saved this run
 _SAVED_HTML_KEYS = set()
@@ -394,4 +394,4 @@ def scrape_product_page(
         if len(nodes) < 10:
             break
 
-        time.sleep(1.5)
+        time.sleep(7)
