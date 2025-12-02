@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>New Project – Amazon Review Scraper</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="card">
+      <div class="breadcrumb">
+        <a href="{{ url_for('home') }}" class="breadcrumb-link">← Back to projects</a>
+      </div>
+
+      <h1 class="title">Create a new project</h1>
+      <p class="subtitle">
+        Option 1: scrape fresh reviews from an Amazon Best Sellers subcategory.<br />
+        Option 2: upload an existing reviews CSV and jump straight to analysis.
+      </p>
+
+      <!-- SCRAPE FORM -->
+      <form id="scrape-form">
+        <div class="form-group">
+          <label for="subcategory-url">Best Sellers URL</label>
+          <input
+            type="text"
+            id="subcategory-url"
+            name="subcategory_url"
+            placeholder="https://www.amazon.com/Best-Sellers-Cell-Phones-Accessories/zgbs/wireless/..."
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="max-reviews">Max number of reviews</label>
+          <input
+            type="number"
+            id="max-reviews"
+            name="max_reviews"
+            min="1"
+            step="1"
+            placeholder="e.g. 200"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-primary" id="scrape-btn">
+          Scrape
+        </button>
+      </form>
+      <!-- /SCRAPE FORM -->
+
+      <div class="or-divider">
+        <span class="or-label">or</span>
+      </div>
+
+      <!-- UPLOAD FORM -->
+      <form id="upload-form" enctype="multipart/form-data">
+        <div class="form-group upload-group">
+          <label for="project-file">Upload existing reviews CSV</label>
+          <input
+            type="file"
+            id="project-file"
+            name="file"
+            accept=".csv"
+            required
+          />
+        </div>
+        <button type="submit" class="btn-secondary" id="upload-btn">
+          Upload &amp; continue to Step 2
+        </button>
+      </form>
+      <!-- /UPLOAD FORM -->
+
+      <div id="status-section" class="status hidden">
+        <div class="status-header">
+          <span id="status-label">Status: Waiting...</span>
+          <span id="status-percent" class="status-percent">0%</span>
+        </div>
+
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <p id="status-message" class="status-message"></p>
+        <p id="status-output" class="status-output"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

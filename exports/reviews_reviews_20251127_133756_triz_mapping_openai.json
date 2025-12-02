@@ -1,0 +1,166 @@
+{
+  "themes": [
+    {
+      "theme_id": "C1",
+      "original_name": "Adjustability vs Mount Stability",
+      "original_description": "Customers want more adjustments or telescoping reach so the mount can be positioned ideally, but added adjustability makes the setup shakier, especially on uneven or non-flat dashboards.",
+      "primary_type": "mixed",
+      "technical": {
+        "improving_parameter": "13. Stability of the object’s composition",
+        "worsening_parameter": "15. Duration of action of a moving object",
+        "principle_numbers": [
+          1,
+          3,
+          15,
+          17
+        ],
+        "principle_names": [
+          "Segmentation",
+          "Local quality",
+          "Dynamics",
+          "Another dimension"
+        ]
+      },
+      "physical": {
+        "separation_types": [
+          "Space",
+          "Condition",
+          "Scale"
+        ],
+        "principle_numbers": [
+          2,
+          7,
+          30,
+          37
+        ],
+        "principle_names": [
+          "Taking out",
+          "Nested doll",
+          "Flexible shells and thin films",
+          "Thermal expansion"
+        ]
+      }
+    },
+    {
+      "theme_id": "C2",
+      "original_name": "Easy Removal vs Dashboard Damage",
+      "original_description": "Customers want the mount to be easy to attach and remove, but simplifying removal often increases the risk of damaging or marking the car dashboard surface.",
+      "primary_type": "mixed",
+      "technical": {
+        "improving_parameter": "33. Ease of operation",
+        "worsening_parameter": "30. Harmful factors acting on the object",
+        "principle_numbers": [
+          2,
+          24,
+          28,
+          35
+        ],
+        "principle_names": [
+          "Taking out",
+          "Intermediary",
+          "Mechanics substitution",
+          "Parameter changes"
+        ]
+      },
+      "physical": {
+        "separation_types": [
+          "Time",
+          "Condition",
+          "Space"
+        ],
+        "principle_numbers": [
+          10,
+          24,
+          32,
+          34
+        ],
+        "principle_names": [
+          "Preliminary action",
+          "Intermediary",
+          "Color changes",
+          "Discarding and recovering"
+        ]
+      }
+    },
+    {
+      "theme_id": "C3",
+      "original_name": "Convenience vs Structural Sturdiness",
+      "original_description": "Customers want the mount to be very convenient and quick to use, but increasing convenience tends to reduce overall sturdiness and performance, leading to wobble or looseness.",
+      "primary_type": "mixed",
+      "technical": {
+        "improving_parameter": "33. Ease of operation",
+        "worsening_parameter": "14. Strength",
+        "principle_numbers": [
+          1,
+          10,
+          15,
+          40
+        ],
+        "principle_names": [
+          "Segmentation",
+          "Preliminary action",
+          "Dynamics",
+          "Composite materials"
+        ]
+      },
+      "physical": {
+        "separation_types": [
+          "Time",
+          "Condition"
+        ],
+        "principle_numbers": [
+          9,
+          15,
+          34,
+          35
+        ],
+        "principle_names": [
+          "Preliminary anti-action",
+          "Dynamics",
+          "Discarding and recovering",
+          "Parameter changes"
+        ]
+      }
+    },
+    {
+      "theme_id": "C4",
+      "original_name": "Easy Detach vs Perceived Security",
+      "original_description": "Customers want the product to be a bit easier to remove, but if it detaches too easily it is perceived as less secure, less trustworthy, or generally of lower quality.",
+      "primary_type": "mixed",
+      "technical": {
+        "improving_parameter": "33. Ease of operation",
+        "worsening_parameter": "31. Object-generated harmful factors",
+        "principle_numbers": [
+          24,
+          25,
+          32,
+          38
+        ],
+        "principle_names": [
+          "Intermediary",
+          "Self-service",
+          "Color changes",
+          "Strong oxidants"
+        ]
+      },
+      "physical": {
+        "separation_types": [
+          "Condition",
+          "Time"
+        ],
+        "principle_numbers": [
+          15,
+          17,
+          30,
+          32
+        ],
+        "principle_names": [
+          "Dynamics",
+          "Another dimension",
+          "Flexible shells and thin films",
+          "Color changes"
+        ]
+      }
+    }
+  ]
+}

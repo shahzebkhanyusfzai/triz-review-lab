@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Project – {{ project.label }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="card">
+      <div class="breadcrumb">
+        <a href="{{ url_for('home') }}" class="breadcrumb-link">← Back to projects</a>
+      </div>
+
+      <h1 class="title">{{ project.label }}</h1>
+      <p class="subtitle">
+        Source CSV:
+        <code class="inline-code">{{ project.file_name }}</code><br />
+        Created at: {{ project.created_at }}
+      </p>
+
+      <div class="step2-layout">
+        <!-- LEFT: Step 2 actions -->
+        <div class="step2-actions">
+          <h2 class="section-title">Step 2 – Run analysis</h2>
+          <p class="section-copy">
+            {% if has_step2 %}
+                Step 2 has already been run for this project. You can re-run it to refresh the
+                analysis, or jump straight to Step 3.
+            {% else %}
+                You can either run Step 2 on the scraped/uploaded CSV for this project,
+                or upload Step 2 results that were generated elsewhere.
+            {% endif %}
+          </p>
+
+          <button
+            type="button"
+            class="btn-primary"
+            id="run-step2-btn"
+            data-project-id="{{ project.id }}"
+          >
+            Run Step 2 on this CSV
+          </button>
+
+          <p id="step2-status" class="status-message" style="margin-top: 8px;"></p>
+
+          <div class="or-divider">
+            <span class="or-label">or</span>
+          </div>
+
+          <form
+            id="step2-upload-form"
+            enctype="multipart/form-data"
+            data-project-id="{{ project.id }}"
+          >
+            <div class="form-group upload-group">
+              <label for="step2-file">Upload existing Step 2 results</label>
+              <input
+                type="file"
+                id="step2-file"
+                name="file"
+                accept=".csv,.json"
+                required
+              />
+            </div>
+            <button type="submit" class="btn-secondary" id="step2-upload-btn">
+              Upload &amp; show analysis
+            </button>
+          </form>
+        </div>
+
+        <!-- RIGHT: Placeholder for visualisations -->
+        <div class="step2-results">
+        <h2 class="section-title">Analysis preview</h2>
+
+        <div id="charts-container" class="charts-grid hidden">
+            <div class="chart-card">
+            <h3 class="chart-title">Topic distribution</h3>
+            <div class="chart-wrapper">
+                <canvas id="topic-chart"></canvas>
+            </div>
+            </div>
+
+            <div class="chart-card">
+            <h3 class="chart-title">Problem categories</h3>
+            <div class="chart-wrapper">
+                <canvas id="problem-chart"></canvas>
+            </div>
+            </div>
+
+            <div class="chart-card">
+            <h3 class="chart-title">Contradiction categories</h3>
+            <div class="chart-wrapper">
+                <canvas id="contradiction-chart"></canvas>
+            </div>
+            </div>
+
+            <div class="chart-card">
+            <h3 class="chart-title">OpenAI contradiction themes</h3>
+            <div class="chart-wrapper">
+                <canvas id="theme-chart"></canvas>
+            </div>
+            </div>
+        </div>
+
+        </div>
+                <!-- Fallback / initial placeholder -->
+        <div id="step2-placeholder" class="placeholder-box">
+            <p>This panel will eventually contain:</p>
+            <ul>
+            <li>Topic / contradiction distributions</li>
+            <li>Key problem categories and counts</li>
+            <li>Links to Step 3 (image generation) if available</li>
+            </ul>
+            <p class="placeholder-note">
+            For now we only wired up the controls to
+            <strong>run Step 2</strong> or <strong>upload Step 2 outputs</strong>.
+            Once your analysis script is ready, we’ll replace this with real visualisations.
+            </p>
+        </div>
+                <!-- Step 3 navigation -->
+        <div class="step3-link-box" style="margin-top: 24px;">
+          <h2 class="section-title">Step 3 – Contradiction Themes</h2>
+            <p class="section-copy">
+            {% if has_step3 %}
+                Step 3 outputs already exist for this project. Click below to explore
+                the contradiction themes, TRIZ mapping and concept ideas.
+            {% else %}
+                Once Step 2 analysis has finished, you can move to Step 3 to explore
+                the OpenAI contradiction themes (C1, C2, ...) in more detail and
+                later attach concept ideas and image prompts.
+            {% endif %}
+            </p>
+            <a
+            href="/project/{{ project.id }}/step3"
+            class="btn-primary"
+            >
+            Go to Step 3
+            </a>
+
+        </div>
+
+
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+

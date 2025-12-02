@@ -1,0 +1,553 @@
+{
+  "themes": [
+    {
+      "theme_id": "C1",
+      "ideas": [
+        {
+          "id": "C1-I1",
+          "title": "Two-Stage Locking Suction Cup (Soft Grip, Hard Lock)",
+          "description": "The suction cup uses a two-stage operation: a low-force \"positioning\" mode and a high-force \"locking\" mode. Stage 1: A soft, compliant outer lip and a light lever stroke create a moderate vacuum that is easy to release and reposition; this mode is used for alignment and angle adjustment. Stage 2: Once the user is satisfied with the position, a second, shorter but higher-mechanical-advantage lever stroke (or a secondary micro-lever) further deforms an inner stiffer diaphragm, pulling the center of the cup tighter to the surface and increasing vacuum strength. The outer lip geometry remains mostly unchanged in Stage 2, so the user can still slightly adjust the phone holder arm without breaking the seal. To remove or reposition, the user only needs to release the second stage (returning to moderate suction) via a small release tab, then optionally release the first stage for full detachment. This separates the conditions of \"easy adjustment\" and \"maximum stability\" in time and in the internal structure of the cup.",
+          "triz_principle_numbers": [
+            10,
+            15,
+            35
+          ],
+          "triz_principle_names": [
+            "Preliminary action",
+            "Dynamics",
+            "Parameter changes"
+          ],
+          "image_prompt": "Exploded view of a car phone holder suction cup showing a two-stage mechanism: a soft outer lip for initial moderate suction and an inner stiffer diaphragm actuated by a secondary lever for high-strength locking. Cross-section diagram with labeled Stage 1 and Stage 2, levers with different mechanical advantages, and a small release tab for the second stage. Mounted on a car windshield with arrows indicating easy repositioning in Stage 1 and strong hold in Stage 2."
+        },
+        {
+          "id": "C1-I2",
+          "title": "Micro-Cellular Suction Matrix with Zonal Release",
+          "description": "Instead of one large suction cavity, the base is segmented into a matrix of many small micro-cells, each forming its own mini suction cup under a flexible membrane. During installation, a single lever or twist ring evacuates all cells simultaneously for strong overall adhesion. For adjustment, the user presses a small slider or ring that selectively vents only an outer ring of cells, reducing the effective suction area and friction at the perimeter while keeping the central cells sealed. This allows the mount to be rotated or slightly slid for angle and position tuning without fully detaching. When the user finishes adjusting, releasing the slider re-evacuates the outer cells. For full removal, a separate tab vents all cells at once. The local quality of suction (strong in the center, temporarily weaker at the edges) and the ability to change which zones are active provide both high stability in use and controllable adjustability.",
+          "triz_principle_numbers": [
+            3,
+            15,
+            35
+          ],
+          "triz_principle_names": [
+            "Local quality",
+            "Dynamics",
+            "Parameter changes"
+          ],
+          "image_prompt": "Top and cross-sectional views of a suction cup base divided into many small hexagonal or circular micro-cells under a continuous flexible membrane. A car phone holder is attached to a windshield. A ring-shaped slider around the base is shown venting only the outer ring of cells, with arrows indicating reduced grip at the perimeter and strong grip in the center. Separate full-release tab vents all cells. Labels highlight zonal suction control and micro-cell matrix."
+        },
+        {
+          "id": "C1-I3",
+          "title": "Quick-Release Sacrificial Adhesive Film over High-Power Suction",
+          "description": "The suction cup has a very strong, semi-permanent vacuum seal that is not meant to be frequently broken. On top of this, a thin, replaceable, low-tack adhesive film or micro-suction pad acts as the user-facing interface to the glass or dashboard. During normal use, the strong suction cup remains attached to a removable base plate, while the sacrificial film provides enough grip for daily use but can be peeled off and repositioned easily without disturbing the main suction. When the film loses tack or gets dirty, the user discards and replaces it, while the underlying suction base remains in place for months. This separates the functions: long-term stability is provided by the hidden suction base, and short-term adjustability is provided by the easily replaceable surface layer.",
+          "triz_principle_numbers": [
+            10,
+            34,
+            3
+          ],
+          "triz_principle_names": [
+            "Preliminary action",
+            "Discarding and recovering",
+            "Local quality"
+          ],
+          "image_prompt": "Car phone holder with a two-layer base: a large, strong suction cup attached firmly to the windshield, and a thin, slightly smaller transparent adhesive or micro-suction film on top that contacts the glass. Sequence diagrams show: 1) initial installation of the strong suction base, 2) application of a peelable adhesive film, 3) user peeling off and replacing only the film while the main suction base stays fixed. Labels emphasize sacrificial layer and long-term base."
+        },
+        {
+          "id": "C1-I4",
+          "title": "Self-Adjusting Gel Rim with Hard Core Vacuum",
+          "description": "The suction cup combines a soft, viscoelastic gel rim with a rigid central core chamber. During installation, the gel rim conforms easily to surface irregularities with light pressure, creating an initial seal that requires minimal force and allows sliding and rotation for fine positioning. Once positioned, the user actuates a lever that only affects the rigid central core, pulling it away from the surface to generate a strong vacuum under the central area while the gel rim acts as a flexible gasket. The gel rim remains compliant enough to allow small angular adjustments of the phone arm without breaking the central vacuum, effectively decoupling micro-adjustment from the main holding force. For removal, a small channel vents the central core while the gel rim slowly relaxes, making detachment smooth and low-effort.",
+          "triz_principle_numbers": [
+            3,
+            15,
+            35
+          ],
+          "triz_principle_names": [
+            "Local quality",
+            "Dynamics",
+            "Parameter changes"
+          ],
+          "image_prompt": "Cross-section of a suction cup showing a soft translucent gel rim around a rigid plastic central core chamber. The gel rim conforms to a slightly textured dashboard surface, while a lever pulls the rigid core upward to create a strong central vacuum. Arrows indicate easy sliding during initial placement and strong hold after lever actuation. Small vent channel and release button are labeled. Mounted car phone holder shown in side view."
+        },
+        {
+          "id": "C1-I5",
+          "title": "Magnetically Docked Suction Base with Swappable Mount Heads",
+          "description": "A strong suction cup is used only to fix a compact magnetic docking base to the windshield or dashboard; this base is intended to remain in place long-term. The phone holder itself attaches to the base via a magnetic or mechanical quick-connect interface (e.g., bayonet or slide-lock). Users adjust or reposition the phone holder by undocking, rotating, or sliding it on the magnetic interface without disturbing the suction base. For larger relocations, they can attach a second base in a new location and simply move the holder between bases. The suction base provides high stability and is rarely disturbed, while the detachable mount head provides frequent adjustability and easy reconfiguration.",
+          "triz_principle_numbers": [
+            28,
+            10,
+            15
+          ],
+          "triz_principle_names": [
+            "Mechanics substitution",
+            "Preliminary action",
+            "Dynamics"
+          ],
+          "image_prompt": "Car interior showing a small round suction base fixed to the windshield, with a separate phone holder arm magnetically docked onto it. Detail inset of the magnetic or bayonet-style quick-connect interface between the base and the holder. Another base is shown on the dashboard, with the same holder moved between them. Arrows indicate easy docking/undocking while the suction base remains fixed."
+        }
+      ],
+      "theme_meta": {
+        "name": "Suction Stability vs Adjustability",
+        "description": "Customers want a suction cup that is very stable and durable, but increasing suction strength and robustness makes installation, repositioning, and adjustment harder.",
+        "review_indices": [
+          1,
+          11,
+          21,
+          31,
+          41
+        ]
+      }
+    },
+    {
+      "theme_id": "C2",
+      "ideas": [
+        {
+          "id": "C2-ID1",
+          "title": "Dashboard-Safe Sacrificial Film Pad",
+          "description": "The holder uses a strong reusable gel pad that never touches the dashboard directly. Instead, a thin, low-tack sacrificial film pad is first applied to the dashboard as a protective layer. The high-strength gel pad then bonds firmly to this film, providing strong holding force while the film itself is engineered to peel off cleanly without residue or damage. The film can be color-coded to match the dashboard or to signal wear, and is inexpensive and replaceable. This separates the damaging adhesive interface from the dashboard surface while preserving stability.",
+          "triz_principle_numbers": [
+            2,
+            30,
+            32
+          ],
+          "triz_principle_names": [
+            "Taking out",
+            "Flexible shells and thin films",
+            "Color changes"
+          ],
+          "image_prompt": "Close-up of a car dashboard with a transparent, ultra-thin protective film pad applied, and a phone holder’s thick gel adhesive pad attached on top of the film; the film has a subtle colored edge ring indicating correct placement and wear, showing clean removal from the dashboard without residue."
+        },
+        {
+          "id": "C2-ID2",
+          "title": "Micro-Textured Vacuum Cup with Non-Stick Perimeter",
+          "description": "Instead of relying on aggressive chemical adhesive, the mount uses a micro-textured suction cup that creates a strong mechanical vacuum grip on smooth or slightly textured dashboards. The central area has a soft, flexible dome that deforms to expel air and lock in suction, while the perimeter ring is made from a non-stick, low-energy material that does not bond chemically and leaves no residue. The cup’s stiffness and thickness are tuned so that it feels rigid in use but flexes during installation to maximize vacuum. This maintains high stability while eliminating sticky, dashboard-marking glues.",
+          "triz_principle_numbers": [
+            30,
+            35
+          ],
+          "triz_principle_names": [
+            "Flexible shells and thin films",
+            "Parameter changes"
+          ],
+          "image_prompt": "Car phone holder base with a large, clear suction cup pressed onto a slightly textured dashboard; the center of the cup is a soft, domed flexible zone, while the outer ring is a contrasting matte non-stick band, showing strong mechanical grip without visible adhesive residue."
+        },
+        {
+          "id": "C2-ID3",
+          "title": "Localized Micro-Clamp Dock with Minimal Contact Feet",
+          "description": "A compact docking base clamps onto existing dashboard seams, panel gaps, or trim edges instead of using broad adhesive patches. Small, soft, high-friction feet and micro-clamps grip only at a few localized points where the dashboard is structurally robust, leaving most of the surface untouched. The clamp geometry and material hardness are tuned to distribute pressure safely and avoid marring. The phone holder arm then connects to this dock, giving a very rigid feel while the actual contact area with the dashboard is tiny and non-damaging.",
+          "triz_principle_numbers": [
+            3,
+            35
+          ],
+          "triz_principle_names": [
+            "Local quality",
+            "Parameter changes"
+          ],
+          "image_prompt": "Phone holder base that clips into a narrow seam between dashboard panels using two small rubberized micro-clamps and tiny high-friction feet, leaving most of the dashboard surface exposed and untouched, with the holder arm extending solidly from this localized dock."
+        },
+        {
+          "id": "C2-ID4",
+          "title": "Magnetic Anchor Plate Hidden Under Thin Dash Cover",
+          "description": "A thin, flexible decorative dash cover with an embedded steel or magnetic plate is placed on the dashboard, acting as a non-permanent skin. The phone holder base uses a strong magnet to lock onto the plate through the cover, creating a very stable anchor without any adhesive on the original dashboard. The cover is tailored to the dash shape, can be color-matched, and is easily removable or replaceable. The magnetic coupling provides high holding force while the original surface remains untouched.",
+          "triz_principle_numbers": [
+            2,
+            3,
+            30
+          ],
+          "triz_principle_names": [
+            "Taking out",
+            "Local quality",
+            "Flexible shells and thin films"
+          ],
+          "image_prompt": "Car dashboard with a thin, fitted mat-like cover matching the interior color, showing a subtle embedded metal plate area where a magnetic phone holder base snaps on firmly; the original dashboard is fully protected beneath the flexible cover."
+        },
+        {
+          "id": "C2-ID5",
+          "title": "Color-Indicator Gel Pad with Safe-Release Mode",
+          "description": "The holder uses a special gel pad whose stickiness and safety state are visually indicated by color. In normal mode, the pad is moderately tacky and safe for most dashboards. When the user wants maximum security, a mechanical slider compresses and thins the gel, increasing its contact area and effective adhesion; the pad shifts to a different color to signal high-grip mode. For removal, the slider is reversed, thickening and stiffening the gel so it peels off more like a soft puck than a smear, reducing residue and damage risk. The user can choose the condition (normal vs high-grip) based on dashboard sensitivity.",
+          "triz_principle_numbers": [
+            32,
+            35
+          ],
+          "triz_principle_names": [
+            "Color changes",
+            "Parameter changes"
+          ],
+          "image_prompt": "Phone holder base with a translucent gel pad whose color changes from light to darker when a side slider is pushed, indicating high-grip mode; arrows show the pad becoming thinner and wider in high-grip, and thicker and less sticky in release mode on a car dashboard."
+        }
+      ],
+      "theme_meta": {
+        "name": "Holder Security vs Dashboard Damage",
+        "description": "Customers want a very sturdy and secure phone holder, yet achieving this often relies on strong adhesives that can mark, damage, or be undesirable on the dashboard.",
+        "review_indices": [
+          2,
+          12,
+          22,
+          32,
+          42
+        ]
+      }
+    },
+    {
+      "theme_id": "C3",
+      "ideas": [
+        {
+          "id": "C3-I1",
+          "title": "Retractable Flush-Mount Phone Dock in Dashboard Trim",
+          "description": "A low-profile phone dock is integrated into an existing dashboard trim line (e.g., below the air vents). When not in use, the dock retracts completely flush, visually merging with the dash so there is no added clutter. To use, the driver presses a discreet touch area and a thin tray slides out in a vertical plane, then pivots slightly toward the driver (using a two-stage linkage). The tray has a flexible edge grip made from a thin elastomeric lip that conforms to different phone widths and thicknesses, eliminating bulky mechanical clamps. Power and data are provided via a concealed pogo-pin strip or MagSafe-style pad on the tray surface, so no visible cables. This preserves a clean dashboard appearance while still offering quick, one-hand docking and good viewing angle.",
+          "triz_principle_numbers": [
+            2,
+            17,
+            30
+          ],
+          "triz_principle_names": [
+            "Taking out",
+            "Another dimension",
+            "Flexible shells and thin films"
+          ],
+          "image_prompt": "car interior front view, modern clean dashboard, a slim hidden phone dock integrated into the horizontal trim below air vents, shown in two states: closed flush with dash and open with a phone held, tray slides out then pivots toward driver, minimalistic design, flexible thin rubber lip gripping phone edges, no visible cables, soft ambient lighting, realistic product rendering"
+        },
+        {
+          "id": "C3-I2",
+          "title": "Stealth Vent-Integrated Nested Phone Holder",
+          "description": "The phone holder is built as a nested module inside an existing central air vent. In normal mode, the vent looks standard; the holder components are hidden behind the vent slats. When the user pulls a small tab at the vent edge, an inner frame slides forward from within the vent (first nesting level), then a secondary telescoping arm extends slightly and rotates to present a phone clamp in front of the vent (second nesting level). The clamp arms are thin, flexible shells that fold flat against the arm when retracted, and flex outward to grip the phone when deployed, minimizing visual mass. When the phone is removed and the tab pushed back, all components retract into the vent cavity, restoring the original uncluttered appearance of the dashboard.",
+          "triz_principle_numbers": [
+            2,
+            7,
+            30
+          ],
+          "triz_principle_names": [
+            "Taking out",
+            "Nested doll",
+            "Flexible shells and thin films"
+          ],
+          "image_prompt": "close-up of a car central air vent, first view shows a normal clean vent with no visible phone holder, second view shows a nested frame sliding out from inside the vent with a slim telescoping arm and flexible thin clamp arms holding a smartphone, components retract fully back into vent when not in use, realistic automotive interior rendering"
+        },
+        {
+          "id": "C3-I3",
+          "title": "Windshield Edge Rail with Sliding, Fold-Flat Phone Pad",
+          "description": "A slim rail is bonded along the top edge of the dashboard where it meets the windshield, following the existing line so it visually disappears. A phone platform rides on this rail and can slide laterally to the driver’s preferred position. The platform is hinged so it can rotate up into viewing position or fold completely flat into the rail profile when not in use, becoming almost invisible from the cabin. The phone is held by a flexible film-based pocket or magnetic pad with a thin silicone membrane that wraps the phone edges, avoiding bulky brackets. By moving the holder into the upper windshield plane and using a fold-flat mechanism, the design keeps the main dashboard surface visually clean while still providing an easily reachable, adjustable mount.",
+          "triz_principle_numbers": [
+            2,
+            17,
+            30
+          ],
+          "triz_principle_names": [
+            "Taking out",
+            "Another dimension",
+            "Flexible shells and thin films"
+          ],
+          "image_prompt": "side and three-quarter interior views of a car dashboard, a very slim rail along the base of the windshield, a small phone platform sliding on the rail, shown folded flat into the rail and rotated up holding a smartphone, flexible thin membrane or magnetic pad securing the phone, rail follows windshield line, minimal visual impact, realistic rendering"
+        },
+        {
+          "id": "C3-I4",
+          "title": "Fold-Away Steering Column Phone Wing",
+          "description": "A compact phone mount is attached to the steering column shroud, designed as a thin wing that can rotate in and out of the driver’s field of use. In the stowed position, the wing lies flush along the underside or side of the column, matching its color and texture so it visually disappears. To use, the driver swings the wing out and slightly upward into a secondary vertical plane beside the steering wheel (another dimension), placing the phone close to the instrument cluster for quick glances without adding clutter to the center dash. The phone is held by a flexible-film cradle: a thin, tensioned fabric or elastomer sheet that cups the back and sides of the phone, avoiding thick mechanical arms. When folded back, the wing and cradle nest tightly against the column, preserving a clean cockpit look.",
+          "triz_principle_numbers": [
+            2,
+            17,
+            30
+          ],
+          "triz_principle_names": [
+            "Taking out",
+            "Another dimension",
+            "Flexible shells and thin films"
+          ],
+          "image_prompt": "driver’s perspective view of steering wheel and column, a slim wing-like phone mount attached to the column, shown in two positions: folded flush against the column and swung out beside the wheel holding a smartphone, flexible thin fabric or rubber cradle supporting phone, color-matched to column, minimalistic design, realistic car interior rendering"
+        },
+        {
+          "id": "C3-I5",
+          "title": "Multi-Layer Sun Visor Organizer with Hidden Phone Slot",
+          "description": "The phone holder is relocated from the dashboard to a multi-layer sun visor organizer. The visor has a thin, flexible outer flap that looks like a standard visor surface. Behind it is a nested pocket system: a shallow, flexible-film phone slot and additional card/ticket sleeves. The phone slides into the slot from the side; a transparent, slightly elastic film holds it in place and allows touch interaction for quick taps or swipes. When the visor is up, the phone and organizer are hidden, leaving the dashboard completely uncluttered. When the visor is down, the phone is accessible in the upper field of view but off the main dash plane. The flexible films keep thickness low so the visor still looks clean and not bulky.",
+          "triz_principle_numbers": [
+            2,
+            7,
+            30,
+            17
+          ],
+          "triz_principle_names": [
+            "Taking out",
+            "Nested doll",
+            "Flexible shells and thin films",
+            "Another dimension"
+          ],
+          "image_prompt": "interior view focusing on car sun visor, first view visor up showing a clean standard appearance, second view visor down revealing a slim multi-layer organizer with a side-loaded phone slot made of transparent flexible film holding a smartphone, additional thin pockets for cards, overall low-profile and tidy, realistic rendering"
+        }
+      ],
+      "theme_meta": {
+        "name": "Driving Convenience vs Visual Clutter",
+        "description": "Customers seek greater convenience and accessibility while driving, but adding mounts and accessories increases dashboard clutter and potential distraction.",
+        "review_indices": [
+          6,
+          16,
+          26,
+          36,
+          46
+        ]
+      }
+    },
+    {
+      "theme_id": "C4",
+      "ideas": [
+        {
+          "id": "C4-I1",
+          "title": "Modular Core Clip with Snap-On Mount Adapters",
+          "description": "Create a highly refined, metal-core vent clip as the permanent \"core module\" and make all other mounting options (dash pad, windshield arm, CD-slot hook, cupholder stem) as thin, snap-on adapters that attach to the same core. The user always interacts with the same premium-feeling clip body and tightening mechanism, while the rear interface is a simple standardized rail or dovetail. To switch from vent to dash, the user slides the core clip out of the vent and snaps it into a low-profile dash base that stays on the dashboard. This keeps the vent clip elegant and simple, while the complexity of supporting multiple mounts is offloaded into separate, inexpensive adapters that can be added or removed as needed.",
+          "triz_principle_numbers": [
+            1,
+            6
+          ],
+          "triz_principle_names": [
+            "Segmentation",
+            "Universality"
+          ],
+          "image_prompt": "Exploded view of a premium metal vent clip core with rubberized jaws, behind it a standardized rail interface, and several thin plastic adapters: a suction-cup windshield arm, a low-profile dashboard pad, a CD-slot blade, and a cupholder stem, all snapping onto the same rail. Clean, modern industrial design, dark anodized metal and matte black plastic, on a neutral background."
+        },
+        {
+          "id": "C4-I2",
+          "title": "Nested Vent Clip + Hidden Auxiliary Mount Dock",
+          "description": "Design the vent clip as a polished outer shell that houses a hidden, fold-out dock for auxiliary mounts. The visible part is a sleek, minimal clip that clamps to the vent with a single thumb wheel. Inside the rear of the clip is a recessed cavity with a spring-loaded port. When the user wants a different mounting mode, they press a small button and a compact connector tongue slides out; this tongue mates with a separate windshield or dash arm that can be stored elsewhere. In normal vent use, the auxiliary interface is invisible and does not add bulk or visual clutter. The nested internal dock allows the product to support multiple mounting options without compromising the clean appearance and ergonomics of the primary vent clip.",
+          "triz_principle_numbers": [
+            7,
+            15
+          ],
+          "triz_principle_names": [
+            "Nested doll",
+            "Dynamics"
+          ],
+          "image_prompt": "Close-up of a sleek car vent phone mount with a smooth outer clip body. A small button is shown being pressed, revealing a slim connector tongue sliding out from a hidden cavity at the back. Nearby, a separate windshield arm with a matching connector is shown ready to attach. Minimalist, automotive aesthetic, matte black and brushed metal, on a car vent background."
+        },
+        {
+          "id": "C4-I3",
+          "title": "Convertible Vent Clip–to–Dash Stand via Rotating Base",
+          "description": "Use a dynamic rotating base that lets the same elegant vent clip transform into a freestanding dash stand. The clip is attached to a circular base that can rotate and flip 180°. In vent mode, the base is aligned flat behind the clip, nearly invisible. For dash mode, the user pulls the mount off the vent, rotates the base out, and it becomes a weighted, rubberized foot that rests on the dashboard, using friction and a small lip to stabilize. The vent clip jaws now act as the phone cradle support. This dynamic geometry allows one refined mechanical assembly to serve as both a vent mount and a dash stand, avoiding separate bulky accessories while keeping the vent clip visually clean and easy to operate.",
+          "triz_principle_numbers": [
+            15,
+            6
+          ],
+          "triz_principle_names": [
+            "Dynamics",
+            "Universality"
+          ],
+          "image_prompt": "Two-position illustration of a car phone mount: in the first, the mount is clipped to an air vent with a slim circular base hidden behind it; in the second, the same mount sits on the dashboard with the circular base rotated out as a weighted foot. The phone is held in the same jaws in both modes. Modern, compact design, matte black with subtle metallic accents."
+        },
+        {
+          "id": "C4-I4",
+          "title": "Segmented Clip Arms with Swappable Contact Tips",
+          "description": "Make the vent clip itself a segmented structure: a rigid, polished spine with interchangeable end segments that define how it mounts. For vent use, the end segment is a soft, spring-loaded claw optimized for vent fins. For other mounting modes, the user slides off the claw and slides on a different tip: a suction-cup anchor, a hook for fabric seams, or a magnetic puck that mates with a small metal disk on the dash. The main body, which users see and touch most, remains a refined, simple mechanism with one squeeze trigger. Only the small, functional tip changes, allowing each mounting mode to be optimized without making the overall device look busy or complex.",
+          "triz_principle_numbers": [
+            1,
+            15
+          ],
+          "triz_principle_names": [
+            "Segmentation",
+            "Dynamics"
+          ],
+          "image_prompt": "Car phone mount with a central, sleek spine and a small interchangeable tip at the end. Several tips are laid out: a vent claw, a mini suction cup, a hook, and a magnetic puck. The tips slide onto a small rail at the end of the spine. Clean product shot on a neutral background, with one configuration shown clipped to a car vent."
+        },
+        {
+          "id": "C4-I5",
+          "title": "Universal Backplate with Clip-Through Architecture",
+          "description": "Separate the phone-holding backplate from the vent clip so the backplate is a universal interface that can be used with any mount type. The vent clip is a slim, polished piece that passes through a slot in the backplate and locks with a simple quarter-turn. Other mounts—like a suction arm or adhesive puck—use the same slot and quarter-turn lock. The user always interacts with the same refined backplate and phone cradle; they only swap the rear module. Because the clip passes through rather than being permanently attached, the vent-specific geometry can be optimized for elegance and secure grip, while the backplate remains visually consistent and simple across all mounting modes.",
+          "triz_principle_numbers": [
+            6,
+            7
+          ],
+          "triz_principle_names": [
+            "Universality",
+            "Nested doll"
+          ],
+          "image_prompt": "Phone cradle backplate with a central slot and quarter-turn locking symbol. A slim vent clip is shown inserted through the slot and twisted to lock. Next to it, a suction-cup arm and an adhesive puck with the same connector are shown. The design is minimal and cohesive, with all modules sharing the same interface, on a clean studio background."
+        }
+      ],
+      "theme_meta": {
+        "name": "Vent Clip Elegance vs Mount Options",
+        "description": "Customers want a secure, polished vent clip design, but optimizing for this can limit or worsen other mounting options that may be less secure or refined.",
+        "review_indices": [
+          7,
+          17,
+          27,
+          37,
+          47
+        ]
+      }
+    },
+    {
+      "theme_id": "C5",
+      "ideas": [
+        {
+          "id": "C5-I1",
+          "title": "Dual-Position Swing-Away Mount (Driving vs. Access Mode)",
+          "description": "The mount has a simple two-stop swing arm: a \"Driving\" position that tucks the phone low and out of the main windshield view, and an \"Access\" position that swings the phone toward the user for plugging/unplugging cables or interaction when parked. Installation is still a single clamp/suction action, but the arm pivots vertically and horizontally on a guided track with detents. In Driving mode, the arm automatically follows a predefined low-profile path (e.g., along the dashboard edge or A-pillar) to avoid blocking the road view and vents/ports. In Access mode, the user pulls the arm out until it clicks into a second stop, bringing the phone closer and clear of obstacles. The geometry of the arm and detents is pre-engineered so that any locked position keeps the phone outside critical sightlines and away from charging ports or controls. A simple one-button release lets the arm swing back to Driving mode, making operation easy while minimizing obstruction.",
+          "triz_principle_numbers": [
+            17,
+            15
+          ],
+          "triz_principle_names": [
+            "Another dimension",
+            "Dynamics"
+          ],
+          "image_prompt": "Car interior showing a phone mount attached near the dashboard edge. A hinged swing arm has two clear positions: one low, tucked along the dash for driving, and another swung out toward the driver for access. The arm follows a curved track with detent stops, keeping the phone below the main windshield view and away from vents and charging ports."
+        },
+        {
+          "id": "C5-I2",
+          "title": "Offset L-Track Mount with Pre-Indexed Safe Zones",
+          "description": "A compact base clips or suctions onto an easy-to-reach area (e.g., center dash or windshield), but the phone itself is carried on a sliding L-shaped arm that moves along a short vertical-and-horizontal track. During installation, the user simply snaps the base in place; the arm then automatically guides the phone into one of several pre-indexed \"safe zones\" that are offset from the base location—such as lower near the console, or to the side near the A-pillar—so the phone doesn’t block the main view or ports. The track is shaped in an L or S profile, using height and lateral offset to move the phone into a different spatial region than the mounting point. Detents and visual icons on the track indicate recommended positions (e.g., \"Nav low-right\", \"Nav low-center\"), making it easy to use without fine adjustment. This preserves simple, one-step mounting while relocating the phone into a non-obstructive area via controlled movement in other dimensions.",
+          "triz_principle_numbers": [
+            17,
+            3,
+            15
+          ],
+          "triz_principle_names": [
+            "Another dimension",
+            "Local quality",
+            "Dynamics"
+          ],
+          "image_prompt": "Car phone holder with a small base on the windshield near the rearview mirror. From the base, an L-shaped sliding arm runs down and sideways along a short track with several detent positions. The phone is shown in a low-right position near the dash, clearly below the driver’s main line of sight and away from vents and charging ports."
+        },
+        {
+          "id": "C5-I3",
+          "title": "Dock-and-Drop Cradle with Built-In Cable Tunnel",
+          "description": "The mount uses a simple vertical drop-in cradle: the user just drops the phone into a top opening and it self-centers. To avoid blocking ports and view, the cradle is tall and narrow with a hollow central tunnel that routes the charging cable from behind or below. The phone rests on a small ledge that leaves the bottom port fully exposed inside the tunnel, so the cable connects automatically or with a short push, without the plug protruding into the driver’s space. The cradle’s front lip is low and the phone sits slightly recessed and angled upward, keeping the top edge below the main windshield sightline when mounted on the dash. The base can be placed in an easy-to-reach area, but the phone’s actual viewing surface is shifted slightly down and back within the cradle geometry, reducing obstruction while preserving very simple one-handed use.",
+          "triz_principle_numbers": [
+            7,
+            3,
+            10
+          ],
+          "triz_principle_names": [
+            "Nested doll",
+            "Local quality",
+            "Preliminary action"
+          ],
+          "image_prompt": "Car dashboard with a tall, slim phone cradle. The phone is dropped into a top slot and sits slightly recessed. A hollow tunnel behind the phone routes a charging cable from below so the connector is hidden and does not stick out. The phone’s top edge is below the driver’s main view through the windshield."
+        },
+        {
+          "id": "C5-I4",
+          "title": "Pre-Positioned Template Mount with Guided Safe Placement",
+          "description": "The product includes a thin, removable placement template that the user briefly sticks to the windshield or dash during first installation. The template has shaded \"no-go\" zones aligned with typical driver sightlines and control areas, and clear \"safe\" windows where the mount can be attached. The user simply presses the suction cup or clip anywhere within a highlighted safe window, ensuring the phone will not obstruct view or ports. Once the mount is fixed, the template peels away and is stored or discarded. The mount itself remains a simple, single-piece clamp or magnetic pad for daily use, but the initial guided placement prevents bad locations without requiring the user to think about angles or regulations. This preserves easy setup while preemptively eliminating obstructive positions.",
+          "triz_principle_numbers": [
+            10,
+            3
+          ],
+          "triz_principle_names": [
+            "Preliminary action",
+            "Local quality"
+          ],
+          "image_prompt": "Car windshield with a transparent placement template stuck on. The template shows shaded red no-go areas in front of the driver and green safe zones lower and to the side. A suction phone mount is being attached inside a green zone. The template is thin and peelable."
+        },
+        {
+          "id": "C5-I5",
+          "title": "Flip-Down Micro-Arm from Rearview Mirror",
+          "description": "A compact mounting module clips around the rearview mirror in seconds. From this module, a short micro-arm flips down and slightly to the passenger side, placing the phone just below and offset from the mirror rather than directly in front of the driver. The arm has a limited range of motion with built-in stops so the phone cannot swing into the main sightline or block mirror adjustment. When not in use, the arm folds flat behind or above the mirror, leaving the cabin visually clean. The user’s daily interaction is simple: flip the arm down, snap the phone on, and flip it back up when done. By using the vertical space around the mirror and a constrained dynamic arm, the design keeps installation and operation easy while moving the phone into a non-obstructive spatial zone.",
+          "triz_principle_numbers": [
+            17,
+            15
+          ],
+          "triz_principle_names": [
+            "Another dimension",
+            "Dynamics"
+          ],
+          "image_prompt": "Rearview mirror with a slim clip-on module. A short arm flips down from the right side of the mirror, holding a phone slightly below and to the passenger side of the mirror. The arm has a hinge with clear stop positions and can fold back up to hide behind the mirror."
+        }
+      ],
+      "theme_meta": {
+        "name": "Easy Setup vs Obstruction",
+        "description": "Customers want the mount to be easy to install and use, but simple placement can end up blocking the driver’s view or obstructing access to charging ports.",
+        "review_indices": [
+          8,
+          18,
+          28,
+          38,
+          48
+        ]
+      }
+    },
+    {
+      "theme_id": "C6",
+      "ideas": [
+        {
+          "id": "C6-ID1",
+          "title": "Two-Stage Release Tab with Hidden Security Lock",
+          "description": "Design the car phone holder with a two-stage removal mechanism. The visible front tab is large, soft-touch, and easy to press to release the phone and allow simple daily removal from the cradle. However, detaching the entire mount from the dashboard/windshield requires a second, less obvious security action: for example, sliding a low-profile latch on the underside while simultaneously pressing the main tab. In normal use, customers experience very easy removal of the phone (one obvious, ergonomic action), but the mount itself still feels and is secure because accidental or casual removal of the base is prevented by the hidden secondary step. The underside latch can be visually coded with a different color only visible from the driver’s side or when looking from below, reinforcing that there is a deliberate, secure mechanism for removal rather than a flimsy snap-off. This preserves perceived security while making the everyday interaction simpler.",
+          "triz_principle_numbers": [
+            15,
+            10,
+            32
+          ],
+          "triz_principle_names": [
+            "Dynamics",
+            "Preliminary action",
+            "Color changes"
+          ],
+          "image_prompt": "Close-up of a car phone holder mounted on a dashboard, showing a large, ergonomic front release tab for the phone and a subtle secondary latch hidden underneath the base. The main tab is dark gray with a soft-touch texture, while a small underside slider is highlighted in a contrasting color only visible from a low angle. Arrows indicate a simple press for phone release and a two-step motion for base removal."
+        },
+        {
+          "id": "C6-ID2",
+          "title": "Peel-Assist Base with Reusable Micro-Suction Layer",
+          "description": "Use a dual-layer base: a strong, reusable micro-suction pad that adheres firmly to the dashboard or windshield, combined with an integrated peel-assist lever. The lever slightly lifts and curls the edge of the suction layer when pulled, allowing easy air ingress and effortless removal with minimal force. In normal use, the base appears as a continuous, solid pad with no obvious weak points, reinforcing a perception of strong, secure attachment. The peel lever is low-profile and color-matched to the base so it does not visually signal fragility, but it has a subtle texture cue for the owner. The micro-suction material is designed to be washable and recover its stickiness after cleaning, so users can remove and reattach the mount multiple times without feeling that they are degrading its security. This applies discarding and recovering at the adhesion interface: the bond is temporarily ‘discarded’ via the lever and then fully ‘recovered’ when reattached.",
+          "triz_principle_numbers": [
+            34,
+            10
+          ],
+          "triz_principle_names": [
+            "Discarding and recovering",
+            "Preliminary action"
+          ],
+          "image_prompt": "Side view of a car phone holder base on a dashboard, showing a thin micro-suction pad and a small integrated lever at the edge. One illustration shows the lever flush and color-matched, making the base look solid and secure; another shows the lever lifted, gently peeling the pad edge to allow easy removal. Labels indicate washable, reusable micro-suction material."
+        },
+        {
+          "id": "C6-ID3",
+          "title": "Condition-Responsive Clamp: Soft for Removal, Rigid for Driving",
+          "description": "Create a clamp system that changes stiffness depending on user-applied condition. For example, the phone cradle arms use a dual-material hinge: a rigid inner frame for structural strength and a thin outer elastomer that slightly softens when squeezed at a specific grip zone. During normal driving, the arms are locked in a rigid position and feel very solid, giving a strong sense of security. To remove the phone, the user squeezes the marked grip zones on both sides; this temporarily disengages an internal cam, allowing the arms to open with low force. The grip zones can be subtly color-banded or textured to guide the user without making the mechanism look flimsy. This dynamic behavior separates conditions: under driving vibration and no squeeze, the clamp is stiff and secure; under intentional squeeze, it becomes compliant and easy to open.",
+          "triz_principle_numbers": [
+            15,
+            32
+          ],
+          "triz_principle_names": [
+            "Dynamics",
+            "Color changes"
+          ],
+          "image_prompt": "Front and side views of a car phone holder clamp. In the first view, the side arms are rigid, holding a phone firmly. In the second view, fingers press on slightly colored grip zones on the arms, and an internal cam mechanism allows the arms to swing open easily. Cutaway illustration shows a rigid inner frame and a flexible outer layer around the hinge area."
+        },
+        {
+          "id": "C6-ID4",
+          "title": "Time-Separated Quick-Release: Easy Daily Detach, Firm Long-Term Mount",
+          "description": "Split the system into a semi-permanent base and a quick-release carrier. The base attaches strongly to the dashboard or windshield and is intended to stay in place for months, using a robust suction or adhesive system that visually and physically communicates permanence. A smaller carrier piece, which holds the phone cradle, slides or snaps onto the base with a clear click. Users interact daily only with the carrier: a single button or slide unlocks it from the base for quick removal and storage, while the base remains untouched. This time separation means that the part that must feel secure (the base) is rarely disturbed and can be over-designed for strength, while the part that must be easy to remove (the carrier) is optimized for low-effort detachment. Subtle color differentiation can signal the permanent base (darker, more solid color) versus the removable carrier (slightly lighter accent), reinforcing the idea of a secure anchor plus a convenient daily module.",
+          "triz_principle_numbers": [
+            10,
+            15,
+            32
+          ],
+          "triz_principle_names": [
+            "Preliminary action",
+            "Dynamics",
+            "Color changes"
+          ],
+          "image_prompt": "Exploded view of a car phone holder showing a robust base plate fixed to the windshield and a smaller carrier module that slides onto it with a locking tongue. The base is a dark, solid color, while the carrier has a lighter accent. An arrow indicates the easy slide-off motion of the carrier, while the base remains firmly attached."
+        },
+        {
+          "id": "C6-ID5",
+          "title": "Color-Coded Security Feedback Ring on Suction Cup",
+          "description": "Integrate a visual feedback ring around the suction cup or adhesive pad that changes visible color state between ‘locked’ and ‘ready to release’. When the user flips the suction lever down to lock, the ring rotates or slides so that a solid, reassuring color (e.g., deep green or dark gray) is visible from the driver’s perspective, signaling strong attachment. To remove, the user first lifts the lever; this action exposes a contrasting color band (e.g., bright orange) and simultaneously reduces suction, making the mount easy to peel off via a small tab. The color change makes the process feel controlled and intentional rather than flimsy: users see that the mount is only easy to remove when they have deliberately put it into the ‘release’ state. This reinforces perceived security while still enabling low-effort removal when desired.",
+          "triz_principle_numbers": [
+            32,
+            10
+          ],
+          "triz_principle_names": [
+            "Color changes",
+            "Preliminary action"
+          ],
+          "image_prompt": "Close-up of a suction-cup car phone mount on a windshield. Around the suction base is a ring that shows a dark, solid color when the locking lever is down. A second image shows the lever lifted, revealing a bright contrasting color band and a small peel tab at the edge of the suction cup, indicating the easy removal state."
+        }
+      ],
+      "theme_meta": {
+        "name": "Easy Removal vs Perceived Security",
+        "description": "Customers want the product to be a bit easier to remove, but making removal easier risks it being perceived as less secure or less positively by users.",
+        "review_indices": [
+          9,
+          19,
+          29,
+          39
+        ]
+      }
+    }
+  ]
+}

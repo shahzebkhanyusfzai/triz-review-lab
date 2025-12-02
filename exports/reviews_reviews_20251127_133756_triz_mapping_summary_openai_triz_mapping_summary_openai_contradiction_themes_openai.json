@@ -1,0 +1,75 @@
+{
+  "themes": [
+    {
+      "id": "C1",
+      "name": "Suction Stability vs Adjustability",
+      "description": "Customers want a suction cup that is very stable and durable, but increasing suction strength and robustness makes installation, repositioning, and adjustment harder.",
+      "member_indices": [
+        0,
+        6,
+        12,
+        18,
+        24
+      ]
+    },
+    {
+      "id": "C2",
+      "name": "Holder Security vs Dashboard Damage",
+      "description": "Customers want a very sturdy and secure phone holder, yet achieving this often relies on strong adhesives that can mark, damage, or be undesirable on the dashboard.",
+      "member_indices": [
+        1,
+        7,
+        13,
+        19,
+        25
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "Driving Convenience vs Visual Clutter",
+      "description": "Customers seek greater convenience and accessibility while driving, but adding mounts and accessories increases dashboard clutter and potential distraction.",
+      "member_indices": [
+        2,
+        8,
+        14,
+        20,
+        26
+      ]
+    },
+    {
+      "id": "C4",
+      "name": "Vent Clip Elegance vs Mount Options",
+      "description": "Customers want a secure, polished vent clip design, but optimizing for this can limit or worsen other mounting options that may be less secure or refined.",
+      "member_indices": [
+        3,
+        9,
+        15,
+        21,
+        27
+      ]
+    },
+    {
+      "id": "C5",
+      "name": "Easy Setup vs Obstruction",
+      "description": "Customers want the mount to be easy to install and use, but simple placement can end up blocking the driver’s view or obstructing access to charging ports.",
+      "member_indices": [
+        4,
+        10,
+        16,
+        22,
+        28
+      ]
+    },
+    {
+      "id": "C6",
+      "name": "Easy Removal vs Perceived Security",
+      "description": "Customers want the product to be a bit easier to remove, but making removal easier risks it being perceived as less secure or less positively by users.",
+      "member_indices": [
+        5,
+        11,
+        17,
+        23
+      ]
+    }
+  ]
+}

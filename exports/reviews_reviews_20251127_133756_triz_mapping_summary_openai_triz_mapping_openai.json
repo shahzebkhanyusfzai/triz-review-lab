@@ -1,0 +1,213 @@
+{
+  "themes": [
+    {
+      "theme_id": "C1",
+      "original_name": "Suction Stability vs Adjustability",
+      "original_description": "Customers want a suction cup that is very stable and durable, but increasing stability often makes installation, repositioning, and adjustment harder.",
+      "primary_type": "mixed",
+      "technical": {
+        "improving_parameter": "30. External harm affects the object",
+        "worsening_parameter": "33. Ease of operation",
+        "principle_numbers": [
+          10,
+          15,
+          35,
+          3
+        ],
+        "principle_names": [
+          "Preliminary action",
+          "Dynamics",
+          "Parameter changes",
+          "Local quality"
+        ]
+      },
+      "physical": {
+        "separation_types": [
+          "Time",
+          "Condition"
+        ],
+        "principle_numbers": [
+          34,
+          15,
+          10,
+          13
+        ],
+        "principle_names": [
+          "Discarding and recovering",
+          "Dynamics",
+          "Preliminary action",
+          "The other way round"
+        ]
+      }
+    },
+    {
+      "theme_id": "C2",
+      "original_name": "Holder Security vs Dashboard Damage",
+      "original_description": "Customers want a sturdy, secure phone holder, yet achieving this often relies on strong adhesives that can damage or mark the dashboard.",
+      "primary_type": "mixed",
+      "technical": {
+        "improving_parameter": "13. Stability of the object’s composition",
+        "worsening_parameter": "31. Harmful factors acting on the object",
+        "principle_numbers": [
+          2,
+          30,
+          35,
+          3
+        ],
+        "principle_names": [
+          "Taking out",
+          "Flexible shells and thin films",
+          "Parameter changes",
+          "Local quality"
+        ]
+      },
+      "physical": {
+        "separation_types": [
+          "Space",
+          "Condition",
+          "Scale"
+        ],
+        "principle_numbers": [
+          2,
+          3,
+          30,
+          7
+        ],
+        "principle_names": [
+          "Taking out",
+          "Local quality",
+          "Flexible shells and thin films",
+          "Nested doll"
+        ]
+      }
+    },
+    {
+      "theme_id": "C3",
+      "original_name": "Driving Convenience vs Visual Clutter",
+      "original_description": "Customers seek greater convenience while driving, but added mounts and accessories can increase dashboard clutter and distraction.",
+      "primary_type": "technical",
+      "technical": {
+        "improving_parameter": "33. Ease of operation",
+        "worsening_parameter": "38. Level of noise",
+        "principle_numbers": [
+          2,
+          17,
+          7,
+          30
+        ],
+        "principle_names": [
+          "Taking out",
+          "Another dimension",
+          "Nested doll",
+          "Flexible shells and thin films"
+        ]
+      },
+      "physical": null
+    },
+    {
+      "theme_id": "C4",
+      "original_name": "Vent Clip Polish vs Mount Flexibility",
+      "original_description": "Customers want a secure, polished vent clip design, yet focusing on this can limit compatibility or make alternative mounting options feel less secure or refined.",
+      "primary_type": "technical",
+      "technical": {
+        "improving_parameter": "27. Reliability",
+        "worsening_parameter": "35. Adaptability or versatility",
+        "principle_numbers": [
+          15,
+          3,
+          7,
+          6
+        ],
+        "principle_names": [
+          "Dynamics",
+          "Local quality",
+          "Nested doll",
+          "Universality"
+        ]
+      },
+      "physical": null
+    },
+    {
+      "theme_id": "C5",
+      "original_name": "Easy Setup vs Obstructed Access",
+      "original_description": "Customers want the mount to be easy to install and use, but simple placement can end up blocking the driver’s view or the phone’s charging port.",
+      "primary_type": "mixed",
+      "technical": {
+        "improving_parameter": "33. Ease of operation",
+        "worsening_parameter": "9. Speed",
+        "principle_numbers": [
+          17,
+          15,
+          10,
+          3
+        ],
+        "principle_names": [
+          "Another dimension",
+          "Dynamics",
+          "Preliminary action",
+          "Local quality"
+        ]
+      },
+      "physical": {
+        "separation_types": [
+          "Space",
+          "Time",
+          "Condition"
+        ],
+        "principle_numbers": [
+          17,
+          15,
+          10,
+          1
+        ],
+        "principle_names": [
+          "Another dimension",
+          "Dynamics",
+          "Preliminary action",
+          "Segmentation"
+        ]
+      }
+    },
+    {
+      "theme_id": "C6",
+      "original_name": "Easy Removal vs Perceived Security",
+      "original_description": "Customers want the product to be a bit easier to remove, but making removal easier risks it being perceived as less secure or less robust.",
+      "primary_type": "mixed",
+      "technical": {
+        "improving_parameter": "33. Ease of operation",
+        "worsening_parameter": "27. Reliability",
+        "principle_numbers": [
+          10,
+          15,
+          34,
+          32
+        ],
+        "principle_names": [
+          "Preliminary action",
+          "Dynamics",
+          "Discarding and recovering",
+          "Color changes"
+        ]
+      },
+      "physical": {
+        "separation_types": [
+          "Time",
+          "Condition",
+          "Scale"
+        ],
+        "principle_numbers": [
+          15,
+          10,
+          34,
+          35
+        ],
+        "principle_names": [
+          "Dynamics",
+          "Preliminary action",
+          "Discarding and recovering",
+          "Parameter changes"
+        ]
+      }
+    }
+  ]
+}

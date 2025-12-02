@@ -1,0 +1,75 @@
+{
+  "themes": [
+    {
+      "id": "C1",
+      "name": "Suction Stability vs Adjustability",
+      "description": "Customers want a suction cup that is very stable and durable, but increasing stability often makes installation, repositioning, and adjustment harder.",
+      "member_indices": [
+        0,
+        6,
+        12,
+        18,
+        24
+      ]
+    },
+    {
+      "id": "C2",
+      "name": "Holder Security vs Dashboard Damage",
+      "description": "Customers want a sturdy, secure phone holder, yet achieving this often relies on strong adhesives that can damage or mark the dashboard.",
+      "member_indices": [
+        1,
+        7,
+        13,
+        19,
+        25
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "Driving Convenience vs Visual Clutter",
+      "description": "Customers seek greater convenience while driving, but added mounts and accessories can increase dashboard clutter and distraction.",
+      "member_indices": [
+        2,
+        8,
+        14,
+        20,
+        26
+      ]
+    },
+    {
+      "id": "C4",
+      "name": "Vent Clip Polish vs Mount Flexibility",
+      "description": "Customers want a secure, polished vent clip design, yet focusing on this can limit compatibility or make alternative mounting options feel less secure or refined.",
+      "member_indices": [
+        3,
+        9,
+        15,
+        21,
+        27
+      ]
+    },
+    {
+      "id": "C5",
+      "name": "Easy Setup vs Obstructed Access",
+      "description": "Customers want the mount to be easy to install and use, but simple placement can end up blocking the driver’s view or the phone’s charging port.",
+      "member_indices": [
+        4,
+        10,
+        16,
+        22,
+        28
+      ]
+    },
+    {
+      "id": "C6",
+      "name": "Easy Removal vs Perceived Security",
+      "description": "Customers want the product to be a bit easier to remove, but making removal easier risks it being perceived as less secure or less robust.",
+      "member_indices": [
+        5,
+        11,
+        17,
+        23
+      ]
+    }
+  ]
+}

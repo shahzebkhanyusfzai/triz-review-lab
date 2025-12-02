@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Step 3 – Contradiction Themes – {{ project.label }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="card">
+      <div class="breadcrumb">
+        <a href="{{ url_for('home') }}" class="breadcrumb-link">← Back to projects</a>
+        <span class="breadcrumb-separator">·</span>
+        <a href="{{ url_for('view_project', project_id=project.id) }}" class="breadcrumb-link">
+          ← Back to Step 2
+        </a>
+      </div>
+
+      <h1 class="title">Step 3 – Contradiction Themes</h1>
+      <p class="subtitle">
+        Project: <strong>{{ project.label }}</strong><br />
+        Source CSV: <code class="inline-code">{{ project.file_name }}</code>
+      </p>
+
+      {% if load_error %}
+        <div class="placeholder-box" style="margin-top: 16px;">
+          <p>{{ load_error }}</p>
+          <p class="placeholder-note">
+            Tip: run <strong>Step 2</strong> for this project first from the previous page.
+          </p>
+        </div>
+
+      {% elif theme_cards %}
+
+        <!-- Merge / regenerate ideas bar -->
+        <div class="merge-bar">
+          <div class="merge-main">
+            <div class="merge-title">Combine ideas into a new concept</div>
+            <div class="merge-count">
+              <span id="merge-count">0</span> ideas selected
+            </div>
+          </div>
+          <button
+            type="button"
+            id="merge-generate-btn"
+            class="btn-primary"
+            disabled
+          >
+            Generate merged idea
+          </button>
+          <div id="merge-status" class="merge-status"></div>
+        </div>
+
+        <!-- Container where merged ideas will appear on top -->
+        <div id="merged-ideas-container" class="merged-ideas-container"></div>
+
+        <p class="section-copy" style="margin-bottom: 16px;">
+          Below are the OpenAI-derived contradiction themes. Each box shows:
+          <strong>theme basics</strong>, the <strong>TRIZ mapping</strong>
+          (technical &amp; physical) and your <strong>concept ideas with full
+          image prompts</strong>. Use the buttons to generate images for any idea,
+          or select several ideas and click <strong>Generate merged idea</strong>
+          to create a new combined concept.
+        </p>
+
+        <div class="theme-grid" data-project-id="{{ project.id }}">
+          {% for card in theme_cards %}
+            <div class="theme-card">
+              <!-- THEME HEADER -->
+              <div class="theme-header">
+                <h2 class="theme-title">
+                  {{ card.id }} – {{ card.name }}
+                </h2>
+                {% if card.primary_type %}
+                  <span class="theme-pill">
+                    {{ card.primary_type|capitalize }} contradiction
+                  </span>
+                {% endif %}
+              </div>
+
+              <!-- THEME DESCRIPTION -->
+              <p class="theme-description">
+                {{ card.description }}
+              </p>
+
+              <!-- TRIZ MAPPING BLOCK (technical + physical) -->
+              {% if card.technical or card.physical %}
+                <div class="theme-triz-block">
+                  {% if card.technical %}
+                    <div class="triz-section">
+                      <h3 class="triz-heading">Technical contradiction</h3>
+                      <p class="triz-text">
+                        Improve
+                        <strong>{{ card.technical.improving_parameter }}</strong>
+                        while worsening
+                        <strong>{{ card.technical.worsening_parameter }}</strong>.
+                      </p>
+                      {% if card.technical.principles %}
+                        <p class="triz-text">
+                          Principles:
+                          {% for p in card.technical.principles %}
+                            <span class="triz-chip">{{ p.number }} – {{ p.name }}</span>
+                          {% endfor %}
+                        </p>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+
+                  {% if card.physical %}
+                    <div class="triz-section">
+                      <h3 class="triz-heading">Physical contradiction</h3>
+                      {% if card.physical.separation_types %}
+                        <p class="triz-text">
+                          Separation types:
+                          {{ card.physical.separation_types | join(", ") }}
+                        </p>
+                      {% endif %}
+                      {% if card.physical.principles %}
+                        <p class="triz-text">
+                          Principles:
+                          {% for p in card.physical.principles %}
+                            <span class="triz-chip">{{ p.number }} – {{ p.name }}</span>
+                          {% endfor %}
+                        </p>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+
+              <!-- IDEAS + PROMPTS -->
+              {% if card.ideas %}
+                <div class="idea-list">
+                  {% for idea in card.ideas %}
+                    <div class="idea-card">
+                      <h3 class="idea-title">
+                        {{ idea.id }} – {{ idea.title }}
+                      </h3>
+
+                      <!-- Select this idea for merged-generation -->
+                      <label class="idea-select">
+                        <input
+                          type="checkbox"
+                          class="idea-select-checkbox"
+                          data-merge-checkbox
+                          data-theme-id="{{ card.id }}"
+                          data-idea-index="{{ loop.index0 }}"
+                        />
+                        <span>Add to combined idea</span>
+                      </label>
+
+                      <p class="idea-description">
+                        {{ idea.description }}
+                      </p>
+
+                      {% if idea.principles %}
+                        <p class="idea-triz">
+                          Principles used:
+                          {% for p in idea.principles %}
+                            <span class="triz-chip">{{ p.number }} – {{ p.name }}</span>
+                          {% endfor %}
+                        </p>
+                      {% endif %}
+
+                      {% if idea.image_prompt %}
+                        <div class="idea-prompt">
+                          <div class="prompt-label">Image prompt</div>
+
+                          <!-- EDITABLE prompt instead of static <pre> -->
+                          <textarea
+                            class="prompt-input"
+                            rows="5"
+                          >{{ idea.image_prompt }}</textarea>
+
+                          <button
+                            type="button"
+                            class="btn-secondary idea-generate-btn"
+                            data-generate-image
+                            data-theme-id="{{ card.id }}"
+                            data-idea-index="{{ loop.index0 }}"
+                          >
+                            {% if idea.image_url %}
+                              Regenerate image
+                            {% else %}
+                              Generate image
+                            {% endif %}
+                          </button>
+                        </div>
+
+                        {% if idea.image_url %}
+                          <div class="idea-image-container">
+                            <img
+                              src="{{ idea.image_url }}"
+                              alt="{{ card.id }} – {{ idea.id }}"
+                              class="idea-image"
+                            />
+                          </div>
+                        {% else %}
+                          <div class="idea-image-container"></div>
+                        {% endif %}
+                      {% endif %}
+
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+
+      {% elif not themes %}
+
+        <div class="placeholder-box" style="margin-top: 16px;">
+          <p>No contradiction themes found in the JSON file.</p>
+          <p class="placeholder-note">
+            Check that the OpenAI step completed successfully and generated
+            <code>{{ project.file_name.rsplit('.', 1)[0] }}_contradiction_themes_openai.json</code>.
+          </p>
+        </div>
+
+      {% else %}
+        <p class="section-copy" style="margin-bottom: 16px;">
+          Below are the OpenAI-derived contradiction themes. Each box represents one
+          high-level trade-off (C1, C2, ...) with its description and the number of
+          contradiction sentences grouped into that theme.
+        </p>
+
+        <div class="theme-grid">
+          {% for theme in themes %}
+            <div class="theme-card">
+              <h2 class="theme-title">
+                {{ theme.id or theme.theme_id }} – {{ theme.name or theme.theme_name }}
+              </h2>
+              <p class="theme-description">
+                {{ theme.description }}
+              </p>
+
+              {% if theme.member_indices %}
+                <p class="theme-meta">
+                  {{ theme.member_indices|length }} contradiction sentences in this theme.
+                </p>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/step3.js') }}"></script>
+</body>
+</html>

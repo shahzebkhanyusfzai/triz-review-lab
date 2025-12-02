@@ -1,0 +1,32 @@
+{
+  "topic_categories": [
+    {
+      "name": "Design",
+      "description": "Aesthetics, style, and visual appeal"
+    },
+    {
+      "name": "Functionality",
+      "description": "Usability, performance, and features"
+    }
+  ],
+  "problem_categories": [
+    {
+      "name": "Quality Issues",
+      "description": "Defects, malfunctions, or poor craftsmanship"
+    },
+    {
+      "name": "Value for Money",
+      "description": "Price, cost-effectiveness, or perceived value"
+    }
+  ],
+  "contradiction_categories": [
+    {
+      "name": "Trade-Offs",
+      "description": "Balancing competing priorities or features"
+    },
+    {
+      "name": "Inefficiencies",
+      "description": "Wasted resources, unnecessary complexity, or poor optimization"
+    }
+  ]
+}

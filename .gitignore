@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtualenv
+venv/
+.env/
+*.env
+
+# IDE
+.vscode/
+.idea/
+
+# Data / generated outputs (optional)
+exports/generated_images/
+exports/debug_html/
+*.log
+

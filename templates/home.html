@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TRIZ Review Lab – Projects</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="card">
+      <div class="home-header">
+        <div>
+          <h1 class="title">TRIZ Review Projects</h1>
+          <p class="subtitle">
+            Each project is a saved scrape run or an uploaded CSV. Open one to continue with analysis.
+          </p>
+        </div>
+        <a href="{{ url_for('new_project') }}" class="btn-primary home-new-btn">
+          + New project
+        </a>
+      </div>
+
+      <div class="projects-list">
+        {% for p in projects %}
+        <div class="project-row">
+          <div class="project-main">
+            <div class="project-name">{{ p.label }}</div>
+                <div class="project-meta">
+                <span>{{ p.created_at }}</span>
+                <span class="meta-separator">•</span>
+                <span class="project-file">{{ p.file_name }}</span>
+                <span class="meta-separator">•</span>
+                {% if p.has_step2 %}
+                    <span class="status-pill status-ok">Step 2 ✓</span>
+                {% else %}
+                    <span class="status-pill status-pending">Step 2 not run</span>
+                {% endif %}
+                {% if p.has_step3 %}
+                    <span class="status-pill status-ok">Step 3 ✓</span>
+                {% else %}
+                    <span class="status-pill status-pending">Step 3 not run</span>
+                {% endif %}
+                </div>
+          </div>
+          <div class="project-actions">
+            <a href="{{ url_for('view_project', project_id=p.id) }}" class="btn-ghost">
+              Open
+            </a>
+            <button
+              type="button"
+              class="btn-ghost btn-danger"
+              data-delete-project="{{ p.id }}"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div
+        id="empty-state"
+        class="empty-state {% if projects %}hidden{% endif %}"
+      >
+        <p class="empty-title">No projects yet</p>
+        <p class="empty-copy">
+          Click <strong>New project</strong> to run your first scrape or upload an existing
+          reviews CSV.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

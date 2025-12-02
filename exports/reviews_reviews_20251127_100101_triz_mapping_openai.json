@@ -1,0 +1,214 @@
+{
+  "themes": [
+    {
+      "theme_id": "C1",
+      "original_name": "Suction Strength vs Adjustability",
+      "original_description": "Customers want a suction cup that is very stable and durable, but stronger or more permanent suction tends to make installation, repositioning, and adjustment harder.",
+      "primary_type": "mixed",
+      "technical": {
+        "improving_parameter": "14. Strength",
+        "worsening_parameter": "33. Ease of operation",
+        "principle_numbers": [
+          10,
+          15,
+          35,
+          28
+        ],
+        "principle_names": [
+          "Preliminary action",
+          "Dynamics",
+          "Parameter changes",
+          "Mechanics substitution"
+        ]
+      },
+      "physical": {
+        "separation_types": [
+          "Time",
+          "Condition",
+          "Scale"
+        ],
+        "principle_numbers": [
+          3,
+          15,
+          34,
+          35
+        ],
+        "principle_names": [
+          "Local quality",
+          "Dynamics",
+          "Discarding and recovering",
+          "Parameter changes"
+        ]
+      }
+    },
+    {
+      "theme_id": "C2",
+      "original_name": "Holder Security vs Dashboard Damage",
+      "original_description": "Customers want a very sturdy and secure phone holder, but achieving that security often relies on dashboard adhesives that can be undesirable, messy, or damaging.",
+      "primary_type": "mixed",
+      "technical": {
+        "improving_parameter": "14. Strength",
+        "worsening_parameter": "31. Harmful factors acting on the object",
+        "principle_numbers": [
+          2,
+          30,
+          35,
+          40
+        ],
+        "principle_names": [
+          "Taking out",
+          "Flexible shells and thin films",
+          "Parameter changes",
+          "Composite materials"
+        ]
+      },
+      "physical": {
+        "separation_types": [
+          "Space",
+          "Condition",
+          "Scale"
+        ],
+        "principle_numbers": [
+          2,
+          3,
+          30,
+          40
+        ],
+        "principle_names": [
+          "Taking out",
+          "Local quality",
+          "Flexible shells and thin films",
+          "Composite materials"
+        ]
+      }
+    },
+    {
+      "theme_id": "C3",
+      "original_name": "Driving Convenience vs Visual Clutter",
+      "original_description": "Customers want maximum convenience while driving (phone always visible and reachable), but more visible mounting and accessories increase dashboard clutter and potential distraction.",
+      "primary_type": "technical",
+      "technical": {
+        "improving_parameter": "33. Ease of operation",
+        "worsening_parameter": "32. Ease of manufacture",
+        "principle_numbers": [
+          2,
+          7,
+          30,
+          32
+        ],
+        "principle_names": [
+          "Taking out",
+          "Nested doll",
+          "Flexible shells and thin films",
+          "Color changes"
+        ]
+      },
+      "physical": null
+    },
+    {
+      "theme_id": "C4",
+      "original_name": "Vent Clip Aesthetics vs Mount Options",
+      "original_description": "Customers want a secure, polished vent clip solution, but focusing on vent mounting can limit or worsen other mounting options that may be less secure or less refined.",
+      "primary_type": "technical",
+      "technical": {
+        "improving_parameter": "13. Stability of the object’s composition",
+        "worsening_parameter": "36. Device complexity",
+        "principle_numbers": [
+          1,
+          6,
+          7,
+          15
+        ],
+        "principle_names": [
+          "Segmentation",
+          "Universality",
+          "Nested doll",
+          "Dynamics"
+        ]
+      },
+      "physical": null
+    },
+    {
+      "theme_id": "C5",
+      "original_name": "Easy Install vs Obstructed Access",
+      "original_description": "Customers want the mount to be very easy to install and use, but simple mounting positions often end up blocking the driver’s view or obstructing the phone’s charging port.",
+      "primary_type": "mixed",
+      "technical": {
+        "improving_parameter": "33. Ease of operation",
+        "worsening_parameter": "9. Speed",
+        "principle_numbers": [
+          10,
+          15,
+          17,
+          24
+        ],
+        "principle_names": [
+          "Preliminary action",
+          "Dynamics",
+          "Another dimension",
+          "Intermediary"
+        ]
+      },
+      "physical": {
+        "separation_types": [
+          "Space",
+          "Time",
+          "Condition"
+        ],
+        "principle_numbers": [
+          3,
+          15,
+          17,
+          24
+        ],
+        "principle_names": [
+          "Local quality",
+          "Dynamics",
+          "Another dimension",
+          "Intermediary"
+        ]
+      }
+    },
+    {
+      "theme_id": "C6",
+      "original_name": "Easy Removal vs Perceived Security",
+      "original_description": "Customers want the mount to be a bit easier to remove, but if it comes off too easily some users may see that as a flaw or as reduced security and quality.",
+      "primary_type": "mixed",
+      "technical": {
+        "improving_parameter": "33. Ease of operation",
+        "worsening_parameter": "30. External harm affects the object",
+        "principle_numbers": [
+          10,
+          15,
+          34,
+          35
+        ],
+        "principle_names": [
+          "Preliminary action",
+          "Dynamics",
+          "Discarding and recovering",
+          "Parameter changes"
+        ]
+      },
+      "physical": {
+        "separation_types": [
+          "Time",
+          "Condition",
+          "Scale"
+        ],
+        "principle_numbers": [
+          3,
+          15,
+          34,
+          35
+        ],
+        "principle_names": [
+          "Local quality",
+          "Dynamics",
+          "Discarding and recovering",
+          "Parameter changes"
+        ]
+      }
+    }
+  ]
+}
