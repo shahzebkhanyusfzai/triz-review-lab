@@ -21,7 +21,7 @@ import ollama
 
 MODEL_NAME = "llama3.1:8b"
 
-SAMPLE_FOR_TAXONOMY = 120
+SAMPLE_FOR_TAXONOMY = 500
 RANDOM_SEED = 42
 MAX_THEMES = 12
 IDEAS_PER_THEME = 3
@@ -43,7 +43,6 @@ Important rules:
 
 
 # ===== GENERIC HELPERS =====
-
 def call_ollama(messages: List[Dict[str, str]], temperature: float = 0.0) -> str:
     resp = ollama.chat(
         model=MODEL_NAME,
@@ -77,12 +76,22 @@ def build_taxonomy_discovery_prompt(sample_rows: List[Dict[str, str]]) -> str:
 
     Using the sample reviews below, infer and propose:
 
-    1. "topic_categories": 7–10 broad categories that describe the main FOCUS of the review.
+    1. "topic_categories": BETWEEN 7 AND 10 broad categories that describe the main FOCUS of the review.
 
-    2. "problem_categories": 7–15 categories that describe TYPES OF PROBLEMS or complaints.
+    2. "problem_categories": BETWEEN 10 AND 15 categories that describe TYPES OF PROBLEMS or complaints.
 
-    3. "contradiction_categories": 7–15 categories that describe typical TRADE-OFFS
+    3. "contradiction_categories": BETWEEN 10 AND 15 categories that describe typical TRADE-OFFS
        (what customers want to improve vs what tends to get worse).
+
+    RULES ABOUT COUNTS (IMPORTANT):
+    - For EACH of the three lists you MUST output AT LEAST the minimum number of items:
+      • topic_categories  → minimum 7, maximum 10
+      • problem_categories → minimum 10, maximum 15
+      • contradiction_categories → minimum 10, maximum 15
+    - If you initially only see a few categories, you MUST split broader categories
+      into more specific, distinct sub-categories until you reach the minimum.
+    - Do NOT add “Other”, “Miscellaneous”, “General issues” or similar catch-all labels.
+      Make each category as concrete and distinct as possible.
 
     You MUST return STRICT JSON with this exact structure:
 
@@ -240,12 +249,15 @@ Your tasks for THIS review:
    - It should represent the main focus of the review.
 
 2) problem_categories
-   - A list of zero or more category NAMES from PROBLEM CATEGORIES.
-   - Use this when the review clearly mentions problems or complaints.
+   - A list of ZERO OR MORE category NAMES from PROBLEM CATEGORIES.
+   - Carefully scan the review and include ALL categories that clearly apply
+     (usually 1–4 per review, not just one).
+   - Do NOT default to a single generic category if several specific ones fit.
    - If the review is purely positive with no clear issues, return [].
 
 3) problem_notes
    - A list of 0 to 3 short phrases (3–10 words) describing concrete problems.
+   - If there are problems, you should normally give at least 1–2 notes.
    - If there are no clear problems, return [].
 
 4) contradictions
@@ -256,7 +268,9 @@ Your tasks for THIS review:
        "worsening": "<what tends to get worse>",
        "contradiction_categories": ["<NAMES from CONTRADICTION CATEGORIES>"]
      }}
-   - If there is no obvious contradiction, use [].
+   - Whenever the review hints at ANY tension (e.g., stability vs adjustability,
+     strength vs weight, price vs quality), you should include at least ONE contradiction.
+   - Only return [] when there is truly no sign of a trade-off.
 
 Return a SINGLE JSON object with this shape (do NOT include comments):
 

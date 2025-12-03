@@ -86,7 +86,7 @@ OPENAI_THEME_IDEAS_JSON = "theme_ideas_and_prompts_openai.json"
 MAX_REVIEWS = 500
 
 # If True and reviews_with_analysis.csv exists, skip re-running Ollama classification
-USE_EXISTING_ANALYSIS = True
+USE_EXISTING_ANALYSIS = False
 
 # If True, also compute local (Ollama) contradiction themes + idea prompts
 RUN_LOCAL_THEMES_AND_IDEAS = False  # usually you rely on the OpenAI themes instead
